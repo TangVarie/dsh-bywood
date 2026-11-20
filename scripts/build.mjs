@@ -13,6 +13,17 @@ const write = (name, text) => writeFileSync(join(ROOT, name), text)
 
 const manifest = JSON.parse(read('package.json'))
 const palette = JSON.parse(read('docs/palette.json'))
+
+/**
+ * The two typefaces BYWOOD v6 runs on, embedded as data URLs: the client half
+ * loads inside the app page and must not reach the network (and the plugin
+ * ships no asset route), so the faces travel with the bundle. `display.woff2`
+ * is the design system's Source Han Sans Black subset (headings, brand name,
+ * numerals stay Archivo); `archivo.woff2` is its variable Archivo (weight and
+ * width axes, 62–125%).
+ */
+const fontUrl = file => 'url(data:font/woff2;base64,' +
+  readFileSync(join(ROOT, 'src/assets/fonts', file)).toString('base64') + ") format('woff2')"
 const L = palette.screen.light
 const D = palette.screen.dark
 const v = (light, dark) => ({ light, dark })
@@ -149,17 +160,19 @@ const TOKEN_MAP = {
   '--dsw-alias-link': v('accent', 'accent'),
   '--dsw-alias-state-done-primary': v('primary', 'primary'),
 
-  // ── toasts / tooltip / hover card: the one dark chrome surface ────────────
-  '--dsw-alias-toast-bg': v('textDark', 'onPrimary'),
-  '--dsw-alias-toast-label': v('onPrimary', 'onPrimary'),
-  '--dsw-alias-toast-action': v('fieldBrand', 'fieldBrand'),
-  '--dsw-alias-tooltip-bg': v('primary', 'primary'),
-  '--dsw-alias-tooltip-label': v('onPrimary', 'onPrimary'),
-  '--dsw-alias-hovercard-bg': v('textDark', 'onPrimary'),
-  '--dsw-alias-hovercard-label-primary': v('onPrimary', 'onPrimary'),
+  // ── toasts / tooltip / hover card: BYWOOD's deep-teal chrome (CRAFT-UI §十)
+  //    Toast and tooltip are the two overlays that ARE a ground; a hover card is
+  //    the same dark chrome one step larger. White copy, never the field teal.
+  '--dsw-alias-toast-bg': v('primaryDark', 'blockPrimary'),
+  '--dsw-alias-toast-label': v('onPrimary', 'white'),
+  '--dsw-alias-toast-action': v('onPrimary', 'white'),
+  '--dsw-alias-tooltip-bg': v('primaryDark', 'blockPrimary'),
+  '--dsw-alias-tooltip-label': v('onPrimary', 'white'),
+  '--dsw-alias-hovercard-bg': v('primaryDark', 'blockPrimary'),
+  '--dsw-alias-hovercard-label-primary': v('onPrimary', 'white'),
   '--dsw-alias-hovercard-label-secondary': v('textLight', 'textLight'),
   '--dsw-alias-hovercard-label-tertiary': v('textFaint', 'textFaint'),
-  '--dsw-alias-hovercard-state-done': v('fieldBrand', 'fieldBrand'),
+  '--dsw-alias-hovercard-state-done': v('onPrimary', 'white'),
   '--dsw-alias-hovercard-state-error': v('danger', 'danger'),
 
   // ── illustration & decorative layers collapse to flat canvas steps ────────
@@ -198,6 +211,7 @@ const ALIASES = {
   textMount: L.textLight,            // caption: the lightest tier that still carries text
   ink: D.onPrimary,                  // ink text on light fills (dark mode)
   canvasLine: L.bg,                  // code-block banner sits on the canvas step
+  white: L.onPrimary,                // copy on BYWOOD's deep-teal chrome, both modes
 }
 
 /** Resolve one palette key for one mode, failing loudly on an unknown key. */
@@ -230,16 +244,21 @@ const svg = {
 const template = read('src/client.template.js')
 // 标志青（fieldBrand）由色板注入：品牌面色块用，src 里绝不出现裸 hex。
 const FIELD_TINT = palette.screen.light.fieldBrand
+const PLACEHOLDERS = ['__THEME_TOKENS__', '__BRAND_SVG__', '__ICON_SVG__', '__FIELD_TINT__',
+  '__BYWOOD_VERSION__', '__FONT_DISPLAY__', '__FONT_ARCHIVO__']
 const output = template
   .replace('__THEME_TOKENS__', JSON.stringify(tokens, null, 2))
   .replace('__BRAND_SVG__', JSON.stringify(svg, null, 2))
   .replace('__ICON_SVG__', JSON.stringify(read('src/assets/icon.svg').replace(/^BOM|^\uFEFF/, '').trim()))
   .replace('__FIELD_TINT__', FIELD_TINT)
   .replace('__BYWOOD_VERSION__', manifest.version)
+  .replace('__FONT_DISPLAY__', fontUrl('display.woff2'))
+  .replace('__FONT_ARCHIVO__', fontUrl('archivo.woff2'))
 
-if (output.includes('__THEME_TOKENS__') || output.includes('__BRAND_SVG__') || output.includes('__ICON_SVG__') || output.includes('__FIELD_TINT__') || output.includes('__BYWOOD_VERSION__')) {
-  throw new Error('template placeholder left unreplaced')
+const leftover = PLACEHOLDERS.filter(name => output.includes(name))
+if (leftover.length > 0) {
+  throw new Error('template placeholders left unreplaced: ' + leftover.join(', '))
 }
 
 write('client.js', output)
-console.log(`client.js written: ${output.length} bytes, ${Object.keys(tokens).length} theme tokens`)
+console.log(`client.js written: ${output.length} bytes, ${Object.keys(tokens).length} theme tokens, 2 embedded faces`)

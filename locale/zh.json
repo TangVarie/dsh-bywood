@@ -1,7 +1,7 @@
 {
   "meta": {
     "title": "芭梧 BYWOOD 视觉系统",
-    "description": "按 BYWOOD 设计系统 v5.8.2 重绘整个 Web 界面（色板、字体、直角、发丝线），并把产品标志、词标、标题与 favicon 换成芭梧。",
+    "description": "按 BYWOOD 设计系统 v6.3（色板 v5.1，色值未变）重绘整个 Web 界面，统一字体、线上线圆角、浮层定式与发丝线，并把产品标志、词标、标题与 favicon 换成芭梧。",
     "detail": "docs/DETAIL.zh.md"
   }
 }

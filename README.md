@@ -1,6 +1,8 @@
 # 芭梧 BYWOOD · DeepSeek Harness 主题插件
 
-把 DeepSeek Harness 的 Web 界面换成芭梧：色板、字体、发丝线、去阴影去磨砂、品牌标志与词标。界面改造全部在浏览器半 `client.js` 里，插件本身不改安装目录、不重打包 `app.asar`。
+把 DeepSeek Harness 的 Web 界面换成芭梧：色板、字体、发丝线、去阴影去磨砂、线上线的圆角与浮层定式，以及品牌标志与词标。界面改造全部在浏览器半 `client.js` 里，插件本身不改安装目录、不重打包 `app.asar`。
+
+当前按 **BYWOOD 设计系统 v6.3**（色板 v5.1，色值未变 · 机器闸 v4.2）实现，插件包版本 **1.1.0**。DSH 的 Web 界面属于 v6.3 的「线上线」：圆角收成容器 12 / 控件 8 / 内件 4 三档，显示层用 BW Display、数字用 Archivo，浮层是不透明表面 + 1px 发丝线 + 2px 深青顶线。设计细节与已知边界见 [`docs/DETAIL.zh.md`](docs/DETAIL.zh.md)。
 
 托盘名称、任务栏 hover 小窗图标这几处在 Electron 主进程里，插件够不到；想连它们一起换成芭梧，用仓库里 [`shell/`](shell/README.md) 的可选补丁（装在本机，DSH 升级后重跑一次）。
 
@@ -19,7 +21,7 @@ GitHub 的 raw 域名在国内不一定稳定。读不到时可以把同一份�
 1. 侧栏「插件」→「实验性插件」里打开「自定义插件索引」。
 2. 插件页「发现」→「添加索引源」→ 粘贴上面的索引地址。
 3. 找到「芭梧 BYWOOD 视觉系统」→ 安装。
-4. 刷新页面。侧栏品牌位、标题、favicon 和整套配色应当换成芭梧。
+4. 刷新页面。侧栏品牌位、标题、favicon、整套配色与字体应当换成芭梧。
 
 装好之后，地址和版本都不用再管；更新在插件页点。
 
@@ -43,11 +45,13 @@ DSH 只在两种条件同时成立时给出「有可用更新」：
 
 ## 发一版
 
-1. 改代码（`src/client.template.js` 或 `docs/palette.json`），把 `package.json` 的 `version` 加上去。
+1. 改代码（`src/client.template.js` 或 `docs/palette.json`），把 `package.json` 的 `version` 加上去（`1.0.2` → `1.1.0`）。
 2. 重建并自检：
 
    ```bash
    node scripts/build.mjs
+   node scripts/build-preview.mjs
+   node scripts/shoot-preview.mjs     # 顺带把两张样张截图刷新
    node --check client.js
    node test/index.test.mjs
    ```
@@ -71,9 +75,13 @@ DSH 只在两种条件同时成立时给出「有可用更新」：
 | `index.js` | Host 半（空 `apply`），只为让 bundle 有库存条目 |
 | `client.js` | **构建产物**，DSH 实际加载的浏览器半 |
 | `src/client.template.js` | 浏览器半的唯一手写源 |
-| `scripts/build.mjs` | `docs/palette.json` + `TOKEN_MAP` + 模板 → `client.js` |
+| `src/assets/fonts/` | 内嵌字体：`display.woff2`（BW Display，思源黑体 Black 子集）、`archivo.woff2`（数字）；`build.mjs` 读成 data URL |
+| `scripts/build.mjs` | `docs/palette.json` + `TOKEN_MAP` + 模板 + 字体 → `client.js` |
 | `scripts/extract-svg.mjs` | 从 `src/assets` 抽内联 SVG → `.svg-literal.json` |
-| `docs/palette.json` | 色板唯一事实源（BYWOOD v5.8.2） |
+| `scripts/build-preview.mjs` | 从构建产物 `client.js` 生成 `docs/preview.html`（同一份皮肤样式表的静态样张） |
+| `scripts/shoot-preview.mjs` | 无头 Edge 出浅 / 深两张样张截图（要能启动浏览器进程） |
+| `docs/palette.json` | 色板唯一事实源（BYWOOD v6.3 · 色板 v5.1，色值未变） |
+| `docs/preview.html` / `preview-*.png` | **生成物**：样张页与截图，别手改 |
 | `docs/DETAIL.zh.md` / `DETAIL.md` | 插件详情页正文 |
 | `shell/` | **可选的桌面外壳补丁**（托盘名称 / 小窗图标 / 两个资源图标），见 [shell/README.md](shell/README.md) |
 | `index.json` | 插件索引（format 1） |
@@ -85,16 +93,21 @@ DSH 只在两种条件同时成立时给出「有可用更新」：
 ## 本地开发
 
 ```bash
-node scripts/build.mjs             # 重建 client.js
+node scripts/build.mjs             # 重建 client.js（含两个内嵌字体）
+node scripts/build-preview.mjs     # 重建 docs/preview.html
+node scripts/shoot-preview.mjs     # 出浅 / 深两张样张截图（需能启动浏览器进程）
 node test/index.test.mjs           # 索引测试
 node test/shell-patch.test.mjs     # 外壳补丁测试
 ```
 
-改 `client.js` 的源头是 `src/client.template.js`，不要直接改产物。浏览器半改完刷新页面即可；包清单或 Host 半改动要重启应用。
+改 `client.js` 的源头是 `src/client.template.js`，不要直接改产物；`docs/preview.html` 与两张 PNG 也是生成物，改完 `src/` 重跑上面的构建，不要手改。浏览器半改完刷新页面即可；包清单或 Host 半改动要重启应用。
 
 ## 边界
 
 - 插件只改 Web 界面，自己不碰 `app.asar`；托盘名称 / 窗口图标由可选的外壳补丁处理，两者互不依赖。
 - BYWOOD 没有聊天 / 输入框构件，消息行与 composer 按同一套 token 推导，没有新增色值。
+- BYWOOD 没有语法高亮色板，代码高亮仍归语法主题；插件只统一下层界面色。
+- 品牌青 `#7ED1CD` 只做面（`--color-field-brand`），不作文字、描边或图标前景。
+- 显示层 BW Display 内嵌的是子集；覆盖不到的汉字按设计系统允许的做法退回系统黑体，粗细会变轻。
 - 面板拖拽落位时的遮罩自带约 150ms 磨砂，外壳没有暴露覆盖钩子，这是唯一保留的例外。
-- 插件不做版本自检；更新完全由 DSH 的插件索引判断。
+- 插件不做版本自检；更新由 DSH 的插件索引判断，页面根元素 `data-bywood-version` 写当前版本。
