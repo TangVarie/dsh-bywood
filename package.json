@@ -1,7 +1,7 @@
 {
   "name": "bywood-dsh-theme",
-  "version": "1.1.0",
-  "description": "芭梧 BYWOOD 视觉系统：按 BYWOOD 设计系统 v6.3 重绘 DeepSeek Harness 的整套界面与品牌标识",
+  "version": "2.0.0",
+  "description": "芭梧 BYWOOD 视觉系统：按 Gemini / Antigravity 设计语言重绘 DeepSeek Harness 界面，保留芭梧标志与重点色",
   "type": "module",
   "exports": {
     ".": {

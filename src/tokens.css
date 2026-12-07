@@ -1,0 +1,225 @@
+/*
+ * tokens.css — 唯一的数值来源。组件样式只允许引用这里的变量，不允许再写字面量。
+ *
+ * 来源标记：
+ *   [G]  gemini.google.com 线上样式表实测（2026-12-07，body.lm-component-theme，--lumi-sys-* / --gem-sys-*）
+ *   [A]  antigravity.google.com（Antigravity 应用的网页端）线上样式表实测（--ga-* 与 seed 体系）
+ *   [AM] antigravity.google 官网实测
+ *   [D]  推导值：原站没有对应项，按同一体系的规律补出，可以调整
+ *
+ * 明暗两套用 light-dark() 写在同一处，跟随根元素的 color-scheme。
+ */
+
+:root {
+  /* ───────────── 1. 中性色 [G] ───────────── */
+  --ui-surface-background: light-dark(#fdfcfc, #000000); /* 最底层，窗口留白 */
+  --ui-surface:            light-dark(#faf9f9, #0f0f0f); /* 应用画布 */
+  --ui-surface-bright:     light-dark(#ffffff, #1f1f1f); /* 抬起的面：输入框、侧栏、卡片、菜单 */
+  --ui-surface-dim:        light-dark(#f2f0f0, #171717); /* 陷下的面：选中行、行内代码、内嵌字段 */
+  --ui-on-surface:         light-dark(#000000, #e6e6e6); /* 正文 */
+  --ui-on-surface-variant: light-dark(rgb(0 0 0 / 0.55), rgb(255 255 255 / 0.55)); /* 次级文字，用透明度不用灰色十六进制 */
+  --ui-on-surface-low:     light-dark(rgb(0 0 0 / 0.08), rgb(255 255 255 / 0.12)); /* 分隔线 */
+  --ui-on-surface-disabled: light-dark(rgb(0 0 0 / 0.38), rgb(230 230 230 / 0.38));
+  --ui-overlay-container:  light-dark(rgb(255 255 255 / 0.5), rgb(255 255 255 / 0.08)); /* 叠在画布上的半透明容器 */
+  --ui-inverse-surface:    light-dark(#303030, #e3e3e3); /* 提示气泡、轻提示 */
+  --ui-inverse-on-surface: light-dark(#f2f2f2, #303030);
+  --ui-scrim:              light-dark(rgb(18 19 23 / 0.36), rgb(0 0 0 / 0.55)); /* [AM] 弹窗遮罩 */
+
+  /* ───────────── 2. 强调色 [G] ───────────── */
+  --ui-accent:           light-dark(#9dd2ff, #1f3b9b); /* 发送按钮底色；上面的图标用 on-surface */
+  --ui-accent-container: light-dark(#dcf1ff, #192967);
+  --ui-accent-fixed:     #3186ff;                      /* 只用于角标、状态点、进度头 */
+  --ui-link:             light-dark(#1157ce, #a1c9ff); /* [A] 需要与正文区分的链接 */
+  --ui-focus-ring:       light-dark(#000000, #ffffff); /* 键盘焦点：2px 实线，外偏移 2px */
+
+  /* ───────────── 3. 语义色 [G] ───────────── */
+  --ui-error:               light-dark(#de2d29, #ff4c45);
+  --ui-error-container:     light-dark(#ffdeec, #3c0202);
+  --ui-positive:            light-dark(#008052, #0ebc5f);
+  --ui-positive-container:  light-dark(#daf9d4, #002220);
+  --ui-warning:             light-dark(#9a4600, #e86e00);
+  --ui-warning-container:   light-dark(#ffede1, #753403);
+  --ui-info:                light-dark(#1157ce, #4e8ff8);
+  --ui-info-container:      light-dark(#e7f2ff, #04409f);
+  --ui-done:                light-dark(#7438d2, #ad72ff);
+  --ui-done-container:      light-dark(#f7ecfe, #5629a4);
+
+  /* ───────────── 4. 代码 [G]：代码块在明暗两种模式下都是深色 ───────────── */
+  --ui-code-surface:  light-dark(#141414, #171717);
+  --ui-code-text:     #ffffff;
+  --ui-code-grey:     #808080;
+  --ui-code-blue:     #3186ff;
+  --ui-code-purple:   #7372fe;
+  --ui-code-pink:     #fb71f4;
+  --ui-code-red:      #ff5e16;
+  --ui-code-yellow:   #ffbe00;
+  --ui-code-turquoise:#00bba4;
+  --ui-code-green:    light-dark(#2a9c00, #7ed71e);
+  --ui-code-citron:   light-dark(#a09d25, #e8fd00);
+
+  /* ───────────── 5. 只在"模型正在工作"时出现的颜色 [G] ───────────── */
+  --ui-glow-chat:      light-dark(#9dd2ff, #1f3b9b);
+  --ui-glow-task-base: light-dark(#3186ff, #3d2898);
+  --ui-glow-task-mid:  #5259fd;
+  /* light-dark() 只接受颜色，不接受渐变，所以色谱分两个变量，由组件按当前模式二选一。首尾同色，可以无缝循环。 */
+  --ui-spectrum-light: linear-gradient(90deg, #3c90ff 0%, #ad72ff 10%, #f96bd6 20%, #ff5a59 30%, #ff9238 40%, #ffcf03 50%, #88de42 60%, #60d673 70%, #00bdd2 80%, #4fa0ff 90%, #3c90ff 100%);
+  --ui-spectrum-dark: linear-gradient(90deg, #336ef3 0%, #9254ea 9%, #f63bb3 18%, #ed3733 27%, #ff6b2b 38%, #fec700 47%, #ffdb0f 56%, #57c200 65%, #00af57 74%, #009aaa 83%, #3279f9 92%, #336ef3 100%);
+  /* 组件实际用的是这一条：把两套色谱按同一组位置合成一条，每个色标用 light-dark() 取值，
+     这样跟随根元素的 color-scheme，不需要读 body[data-ds-dark-theme]。首尾同色，可无缝循环。 */
+  --ui-spectrum: linear-gradient(90deg,
+    light-dark(#3c90ff, #336ef3) 0%, light-dark(#ad72ff, #9254ea) 10%, light-dark(#f96bd6, #f63bb3) 20%,
+    light-dark(#ff5a59, #ed3733) 30%, light-dark(#ff9238, #ff6b2b) 40%, light-dark(#ffcf03, #fec700) 50%,
+    light-dark(#88de42, #ffdb0f) 60%, light-dark(#60d673, #57c200) 70%, light-dark(#00bdd2, #00af57) 80%,
+    light-dark(#4fa0ff, #009aaa) 90%, light-dark(#3c90ff, #336ef3) 100%);
+
+  /* ───────────── 6. 状态层 [G]：交互反馈只叠加 on-surface 的透明度，不换颜色 ───────────── */
+  --ui-state-hover:   light-dark(rgb(0 0 0 / 0.08), rgb(230 230 230 / 0.08));
+  --ui-state-focus:   light-dark(rgb(0 0 0 / 0.08), rgb(230 230 230 / 0.08));
+  --ui-state-pressed: light-dark(rgb(0 0 0 / 0.12), rgb(230 230 230 / 0.12));
+  --ui-state-dragged: light-dark(rgb(0 0 0 / 0.16), rgb(230 230 230 / 0.16));
+  --ui-state-disabled: light-dark(rgb(0 0 0 / 0.12), rgb(230 230 230 / 0.12));
+
+  /* ───────────── 7. 阴影 [G]：零偏移、大模糊、极低透明度；浮起的面不加描边 ───────────── */
+  --ui-elevation-1: 0 0 20px 0 light-dark(rgb(0 0 0 / 0.04), rgb(0 0 0 / 0.28));
+  --ui-elevation-2: 0 0 20px 0 light-dark(rgb(0 0 0 / 0.11), rgb(0 0 0 / 0.40));
+  --ui-elevation-composer: 0 2px 8px -2px light-dark(rgb(68 71 70 / 0.16), rgb(196 199 197 / 0.16));
+
+  /* ───────────── 8. 圆角 [G] ───────────── */
+  --ui-radius-xs: 4px;
+  --ui-radius-sm: 8px;
+  --ui-radius-md: 12px;
+  --ui-radius-lg: 16px;
+  --ui-radius-lg-inc: 20px;
+  --ui-radius-lg-max: 24px;
+  --ui-radius-xl: 28px;
+  --ui-radius-xl-inc: 32px;
+  --ui-radius-xl-max: 40px;
+  --ui-radius-xxl: 48px;
+  --ui-radius-full: 9999px;
+
+  /* ───────────── 9. 间距 [G] ───────────── */
+  --ui-space-xs: 4px;
+  --ui-space-s: 8px;
+  --ui-space-m: 12px;
+  --ui-space-l: 16px;
+  --ui-space-xl: 20px;
+  --ui-space-xxl: 24px;
+  --ui-space-xxxl: 28px;
+
+  /* ───────────── 10. 动效 [G] ───────────── */
+  --ui-ease-standard:   cubic-bezier(0.2, 0, 0, 1);       /* standard 与 emphasized 是同一条曲线 */
+  --ui-ease-decelerate: cubic-bezier(0.05, 0.7, 0.1, 1);  /* 进入 */
+  --ui-ease-accelerate: cubic-bezier(0.3, 0, 0.8, 0.15);  /* 退出 */
+  --ui-dur-short-2: 100ms;
+  --ui-dur-short-3: 150ms;
+  --ui-dur-short-4: 200ms;
+  --ui-dur-medium-1: 250ms;
+  --ui-dur-medium-2: 300ms;
+  --ui-dur-medium-4: 400ms;
+  --ui-dur-long-2: 500ms;
+  --ui-dur-long-4: 600ms;
+
+  /* ───────────── 11. 尺寸 [G] ───────────── */
+  --ui-button-height: 40px;        /* 文字按钮：胶囊形，左右内边距 24px，文字 15px */
+  --ui-icon-button-xs: 24px;
+  --ui-icon-button-sm: 36px;
+  --ui-icon-button-md: 48px;
+  --ui-menu-row: 36px;             /* 菜单行、侧栏行；带副标题时 52px */
+  --ui-menu-row-stacked: 52px;
+  --ui-composer-min-height: 64px;
+  --ui-composer-max-width: 660px;
+  --ui-composer-send: 36px;
+  --ui-dialog-max-width: 560px;
+  --ui-icon-s: 16px;               /* 图标字重 500 */
+  --ui-icon-m: 18px;               /* 图标字重 500 */
+  --ui-icon-l: 20px;               /* 图标字重 400 */
+  --ui-icon-xl: 24px;              /* 图标字重 400 */
+
+  /* ───────────── 12. 工作台密度 [A]：文件树、工具调用行、终端、设置表格 ───────────── */
+  --wb-control-xs: 24px;
+  --wb-control-sm: 28px;
+  --wb-control-md: 32px;
+  --wb-radius-sm: 4px;
+  --wb-radius-md: 6px;
+  --wb-radius-lg: 8px;
+  --wb-radius-xl: 12px;
+  --wb-space-1: 4px;
+  --wb-space-1-5: 6px;
+  --wb-space-2: 8px;
+  --wb-space-2-5: 10px;
+  --wb-space-3: 12px;
+  --wb-space-4: 16px;
+  --wb-border: light-dark(rgb(0 0 0 / 0.075), rgb(255 255 255 / 0.05)); /* 工作台用细线分区，不用阴影 */
+  --wb-hover: light-dark(rgb(0 0 0 / 0.08), rgb(255 255 255 / 0.10));
+  --wb-sidebar-width: 248px;       /* [D] 产品截图估算约 240–250px */
+
+  /* ───────────── 13. 字体 ───────────── */
+  /* Google Sans Flex / Google Sans Code 均为 SIL OFL 1.1，随插件本地打包，不走 CDN。
+     Flex 不含中文字形，中文落到系统字体；后半段沿用 DeepSeek Harness 自带的回退栈。 */
+  --ui-font-text: "Google Sans Flex", -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC",
+    "Hiragino Sans GB", "Microsoft YaHei UI", "Microsoft YaHei", "Helvetica Neue", Helvetica, Arial, sans-serif;
+  --ui-font-code: "Google Sans Code", "SF Mono", "JetBrains Mono", "Fira Code", Consolas, "Liberation Mono",
+    Menlo, Courier, "PingFang SC", "Microsoft YaHei";
+}
+
+/* ───────────── BYWOOD 重点色（唯一偏离规范色阶的一处）─────────────────
+   规范第 2 组的强调色是 Gemini 的浅蓝 / 蓝；这里换成芭梧自己的青与赭，
+   其余色阶、字阶、圆角、阴影、动效全部照规范不动。
+   取值来自 docs/palette.json：标志青 #7ED1CD、深青 #1E5754、亮青 #6AC1BD、
+   淡青 #E3EFEF、墨青 #163B39、赭石 #B8502F、深色赭 #D97E55。 */
+:root {
+  --ui-accent:           light-dark(#7ED1CD, #7ED1CD); /* 发送按钮底：标志青做底，上面压墨字 */
+  --ui-accent-container: light-dark(#E3EFEF, #163B39);
+  --ui-accent-fixed:     light-dark(#1E5754, #6AC1BD); /* 角标、状态点、进度头 */
+  --ui-link:             light-dark(#B8502F, #D97E55); /* 赭石：链接与信号 */
+}
+
+/* ───────────── 14. 字阶 [G] ─────────────
+ * 写法规则（跨平台必须照做）：
+ *   font-weight            只决定中文回退到系统字体的哪一档，只取 400 / 500 / 600；
+ *   font-variation-settings 决定 Flex 的精确字重、字宽和圆度，三个轴每次都写全（漏写的轴会被重置为默认值）。
+ * 行高有两套：拉丁文字一套，中日韩一套（Gemini 对非拉丁语言单独加高行距）。
+ */
+.t-display-l  { font: 400 42px/48px var(--ui-font-text); font-variation-settings: "wght" 280, "wdth" 100, "ROND" 100; }
+.t-display-m  { font: 400 36px/44px var(--ui-font-text); font-variation-settings: "wght" 320, "wdth" 100, "ROND" 100; }
+.t-display-s  { font: 400 32px/38px var(--ui-font-text); font-variation-settings: "wght" 360, "wdth" 100, "ROND" 100; }
+.t-headline-l { font: 400 28px/36px var(--ui-font-text); font-variation-settings: "wght" 350, "wdth" 100, "ROND" 20; }
+.t-headline-m { font: 400 24px/28px var(--ui-font-text); font-variation-settings: "wght" 380, "wdth" 100, "ROND" 20; }
+.t-headline-s,
+.t-title-l    { font: 500 20px/24px var(--ui-font-text); font-variation-settings: "wght" 470, "wdth" 94, "ROND" 20; }
+.t-title-m    { font: 400 15px/20px var(--ui-font-text); font-variation-settings: "wght" 400, "wdth" 92, "ROND" 0; }
+.t-title-s    { font: 400 13px/17px var(--ui-font-text); font-variation-settings: "wght" 400, "wdth" 92, "ROND" 0; }
+.t-body-l     { font: 400 17px/24px var(--ui-font-text); font-variation-settings: "wght" 400, "wdth" 92, "ROND" 0; }
+.t-body-m     { font: 400 15px/20px var(--ui-font-text); font-variation-settings: "wght" 400, "wdth" 92, "ROND" 0; }
+.t-body-s     { font: 400 13px/17px var(--ui-font-text); font-variation-settings: "wght" 400, "wdth" 92, "ROND" 0; }
+.t-label-l    { font: 400 17px/24px var(--ui-font-text); font-variation-settings: "wght" 370, "wdth" 92, "ROND" 0; }
+.t-label-m    { font: 400 15px/20px var(--ui-font-text); font-variation-settings: "wght" 370, "wdth" 92, "ROND" 0; }
+.t-label-s    { font: 400 13px/20px var(--ui-font-text); font-variation-settings: "wght" 370, "wdth" 92, "ROND" 0; }
+.t-code       { font: 400 15px/20px var(--ui-font-code); }
+.t-code-s     { font: 400 13px/20px var(--ui-font-code); }
+
+/* 强调：全系统最重只到 540。中文回退：macOS 落到苹方 Semibold，Windows 落到雅黑 Bold。 */
+.t-strong,
+.t-body-l strong, .t-body-m strong, .t-body-s strong,
+.t-title-m.is-emphasized, .t-title-s.is-emphasized {
+  font-weight: 600;
+  font-variation-settings: "wght" 540, "wdth" 92, "ROND" 0;
+  font-synthesis-weight: none;
+}
+
+/* 中日韩行高 [G] */
+:lang(zh) .t-display-l,  :lang(ja) .t-display-l,  :lang(ko) .t-display-l  { line-height: 54px; }
+:lang(zh) .t-display-m,  :lang(ja) .t-display-m,  :lang(ko) .t-display-m  { line-height: 48px; }
+:lang(zh) .t-display-s,  :lang(ja) .t-display-s,  :lang(ko) .t-display-s  { line-height: 43px; }
+:lang(zh) .t-headline-l, :lang(ja) .t-headline-l, :lang(ko) .t-headline-l { line-height: 38px; }
+:lang(zh) .t-headline-m, :lang(ja) .t-headline-m, :lang(ko) .t-headline-m { line-height: 34px; }
+:lang(zh) .t-headline-s, :lang(ja) .t-headline-s, :lang(ko) .t-headline-s,
+:lang(zh) .t-title-l,    :lang(ja) .t-title-l,    :lang(ko) .t-title-l    { line-height: 29px; }
+:lang(zh) .t-body-l,     :lang(ja) .t-body-l,     :lang(ko) .t-body-l,
+:lang(zh) .t-label-l,    :lang(ja) .t-label-l,    :lang(ko) .t-label-l    { line-height: 26px; }
+:lang(zh) .t-body-m,     :lang(ja) .t-body-m,     :lang(ko) .t-body-m,
+:lang(zh) .t-title-m,    :lang(ja) .t-title-m,    :lang(ko) .t-title-m,
+:lang(zh) .t-label-m,    :lang(ja) .t-label-m,    :lang(ko) .t-label-m    { line-height: 24px; }
+:lang(zh) .t-body-s,     :lang(ja) .t-body-s,     :lang(ko) .t-body-s,
+:lang(zh) .t-title-s,    :lang(ja) .t-title-s,    :lang(ko) .t-title-s,
+:lang(zh) .t-label-s,    :lang(ja) .t-label-s,    :lang(ko) .t-label-s    { line-height: 21px; }

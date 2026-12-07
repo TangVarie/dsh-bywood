@@ -163,7 +163,10 @@ try {
 const tokenNames = Object.keys(tokens)
 if (tokenNames.length === 0) throw new Error('client.js: THEME_TOKENS is empty')
 for (const [name, pair] of Object.entries(tokens)) {
-  if (!name.startsWith('--dsw-')) throw new Error(`client.js: THEME_TOKENS has a non-DSH name "${name}"`)
+  // DSH names both colour aliases (--dsw-*) and a few shared motion variables (--ds-*).
+  if (!name.startsWith('--dsw-') && !name.startsWith('--ds-')) {
+    throw new Error(`client.js: THEME_TOKENS has a non-DSH name "${name}"`)
+  }
   if (typeof pair?.light !== 'string' || typeof pair?.dark !== 'string') {
     throw new Error(`client.js: THEME_TOKENS["${name}"] must carry { light, dark } strings`)
   }
@@ -758,7 +761,7 @@ ${layoutSheet}
 </div>
 
 <div class="pv-app">
-  <aside data-slot="sidebar">
+  <aside data-slot="sidebar" class="x-sidebarCol">
     <div>
       <div data-window-drag class="pv-brand">
         <span class="bw-icon" style="width:32px;height:32px">${brandMark}</span>
@@ -797,7 +800,7 @@ ${layoutSheet}
     </div>
   </aside>
 
-  <main data-slot="main">
+  <main data-slot="main" class="x-centerCol">
     <header data-window-drag class="pv-topbar">
       <span class="pv-crumb">工作区 / <b>设计系统换肤</b></span>
       <div class="pv-topbar-actions">
