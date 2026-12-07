@@ -26,6 +26,18 @@
       },
       "versions": [
         {
+          "version": "2.0.0",
+          "publishTimestamp": 1796636880,
+          "source": {
+            "type": "git",
+            "url": "https://github.com/TangVarie/dsh-bywood",
+            "commit": "8a30f37e27bf93eef7d27c324220ee871827a215"
+          },
+          "engines": {
+            "dsh": ">=0.2.2-rc.1 <0.3.0"
+          }
+        },
+        {
           "version": "1.1.0",
           "publishTimestamp": 1795167096,
           "source": {
