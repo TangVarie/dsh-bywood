@@ -3,10 +3,10 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>芭梧 BYWOOD · 皮肤样张 v2.0.0</title>
+<title>芭梧 BYWOOD · 皮肤样张 v2.0.1</title>
 <meta name="generator" content="scripts/build-preview.mjs">
-<meta name="bywood-client-version" content="2.0.0">
-<meta name="bywood-token-count" content="147">
+<meta name="bywood-client-version" content="2.0.1">
+<meta name="bywood-token-count" content="150">
 <script>
 (() => {
   // An explicit ?theme= wins over the remembered choice: that is what makes
@@ -87,6 +87,9 @@ body {
   --dsw-elevation-stroke-color: transparent;
   --dsw-focus-ring-color: #000000;
   --ds-ease-in-out: cubic-bezier(0.2, 0, 0, 1);
+  --dsw-alias-bg-mask-1: rgb(18 19 23 / 0.36);
+  --dsw-linear-gradient-think: linear-gradient(180deg, #faf9f9 20.19%, rgb(250 249 249 / 0) 100%);
+  --dsw-linear-think-select: linear-gradient(180deg, #f2f0f0 20.19%, rgb(242 240 240 / 0) 100%);
   --dsw-alias-bg-skeleton: rgb(0 0 0 / 0.08);
   --dsw-alias-card-tile-fill: #f2f0f0;
   --dsw-alias-label-on-color: #ffffff;
@@ -237,6 +240,9 @@ html[data-theme='dark'] body {
   --dsw-elevation-stroke-color: transparent;
   --dsw-focus-ring-color: #ffffff;
   --ds-ease-in-out: cubic-bezier(0.2, 0, 0, 1);
+  --dsw-alias-bg-mask-1: rgb(0 0 0 / 0.55);
+  --dsw-linear-gradient-think: linear-gradient(180deg, #0f0f0f 20.19%, rgb(15 15 15 / 0) 100%);
+  --dsw-linear-think-select: linear-gradient(180deg, #171717 20.19%, rgb(23 23 23 / 0) 100%);
   --dsw-alias-bg-skeleton: rgb(230 230 230 / 0.08);
   --dsw-alias-card-tile-fill: #171717;
   --dsw-alias-label-on-color: #0f0f0f;
@@ -717,6 +723,7 @@ html body [data-conversation-content] :where(p, li, td, th, dt, dd) {
 }
 html body [data-conversation-content] p {
   margin: 0 0 var(--ui-space-l);
+  text-wrap: pretty;
 }
 html body [data-conversation-content] p:last-child {
   margin-bottom: 0;
@@ -726,6 +733,7 @@ html body [data-conversation-content] p:last-child {
 html body [data-conversation-content] :where(h1, h2, h3, h4, h5, h6) {
   margin: var(--ui-space-xxl) 0 var(--ui-space-l);
   letter-spacing: 0;
+  text-wrap: balance;
   color: var(--ui-on-surface);
 }
 html body [data-conversation-content] :where(h1, h2) {
@@ -904,10 +912,27 @@ html body [data-conversation-content] :where([class*='banner'], [class*='_infost
   line-height: 20px;
   color: var(--ui-code-grey);
 }
+/* 深色代码块顶部复制按钮：浅色模式下继承的次级色在深底上偏暗，显式提亮 */
+html body [data-conversation-content] :where([class*='banner'], [class*='_infostring_']) :where(button, [class*='copyButton']) {
+  color: var(--ui-code-grey);
+  transition: color var(--ui-dur-short-3) var(--ui-ease-standard);
+}
+@media (hover: hover) {
+  html body [data-conversation-content] :where([class*='banner'], [class*='_infostring_']) :where(button, [class*='copyButton']):hover {
+    color: var(--ui-code-text);
+  }
+}
 
-/* 7.9 链接：芭梧赭石色（与青色结构动作形成山—土双色分工） */
+/* 7.9 链接：芭梧赭石色（与青色结构动作形成山—土双色分工）；
+   分隔线：发丝高度 + 充裕留白，避免厚重横线切断文气 */
 html body [data-conversation-content] a {
   color: var(--ui-link);
+}
+html body [data-conversation-content] hr {
+  border: 0;
+  height: var(--dsh-hairline-width, 1px);
+  margin: var(--ui-space-xxl) 0;
+  background: var(--ui-on-surface-low);
 }
 
 /* ── 8. 工具调用列表：1px 细线外框、圆角 8、无阴影 ───────────────────── */
@@ -951,6 +976,9 @@ html body [data-conversation-content] a {
   border-radius: var(--ui-radius-xl);
   box-shadow: none;
 }
+:where([role='menu'], [role='listbox']) {
+  animation: bw-menu-enter var(--ui-dur-short-4) var(--ui-ease-decelerate) both;
+}
 :where([role='menuitem'], [role='option']) {
   min-height: var(--ui-menu-row);
   border-radius: var(--ui-radius-full);
@@ -958,22 +986,78 @@ html body [data-conversation-content] a {
   font-size: 13px;
   line-height: 17px;
   font-variation-settings: "wght" 400, "wdth" 92, "ROND" 0;
+  transition: background-color var(--ui-dur-short-3) var(--ui-ease-standard);
 }
 :where([role='tooltip']) {
   border-radius: var(--ui-radius-xs);
   font-size: 13px;
   line-height: 20px;
 }
+@keyframes bw-menu-enter {
+  from {
+    opacity: 0;
+    scale: 0.96;
+  }
+  to {
+    opacity: 1;
+    scale: 1;
+  }
+}
 
-/* ── 11. 按钮与焦点：单行控件是胶囊；焦点 2px 实线、外偏移 2px ───────── */
+/* ── 11. 按钮、手感与选中态：胶囊按钮 + 独立 scale 按压反馈 + 芭梧青选区 ──
+   使用独立的 CSS scale 属性而不是 transform，避免覆盖组件自带的定位/位移；
+   按下 100ms 轻缩，松手按 --ui-ease-standard 回弹，兼顾干脆的实体手感与零布局抖动。 */
 :where(button, [role='button']) {
   border-radius: var(--ui-radius-full);
   corner-shape: round;
-  transition: background-color var(--ui-dur-short-3) var(--ui-ease-standard);
+  transition: background-color var(--ui-dur-short-3) var(--ui-ease-standard),
+    color var(--ui-dur-short-3) var(--ui-ease-standard),
+    scale var(--ui-dur-short-2) var(--ui-ease-standard);
+}
+body :where(button, [role='button']):not(:disabled):not([aria-disabled='true']):active {
+  scale: 0.97;
+}
+:where([data-row-key^='session:'], [class*='panelRow']) {
+  transition: background-color var(--ui-dur-short-3) var(--ui-ease-standard),
+    scale var(--ui-dur-short-2) var(--ui-ease-standard);
+}
+:where([data-row-key^='session:'], [class*='panelRow']):active {
+  scale: 0.99;
 }
 :focus-visible {
   outline: 2px solid var(--ui-focus-ring);
   outline-offset: 2px;
+}
+
+/* 文本选区：用芭梧淡青/墨青替代系统生硬荧光蓝；深色代码块内用深青压墨字 */
+::selection {
+  background: var(--ui-accent-container);
+  color: var(--ui-on-surface);
+}
+[data-conversation-content] pre ::selection,
+[data-terminal] ::selection {
+  background: var(--ui-accent-fixed);
+  color: var(--ui-on-accent);
+}
+
+/* 底部统计条、计数行与时间戳：等宽数字，跳数和列表对齐不晃动 */
+:where([data-composer-stat], [class*='statCounts'], [class*='counts'], [class*='timeStart'], [class*='timeEnd'], [class*='hoverTime']) {
+  font-variant-numeric: tabular-nums;
+}
+
+/* 历史消息底部操作栏：把原版 80ms ease 的生硬闪现改成 150ms 标准曲线柔和浮现 */
+@media (hover: hover) {
+  [data-actions-reveal='hover'] [class*='actions'] {
+    transition: opacity var(--ui-dur-short-3) var(--ui-ease-standard);
+  }
+}
+
+/* 回到底部悬浮按钮：正圆胶囊 + 柔和悬停过渡 */
+[class*='toBottom'] {
+  border-radius: var(--ui-radius-full);
+  corner-shape: round;
+  transition: background-color var(--ui-dur-short-3) var(--ui-ease-standard),
+    scale var(--ui-dur-short-2) var(--ui-ease-standard);
 }
 
 /* ── 12. 模型正在工作：28×4 色谱条匀速循环（全界面唯一允许渐变的地方）──
@@ -1116,10 +1200,15 @@ html body [data-conversation-content] a {
   }
 }
 
-/* ── 14. 减少动态效果：去掉位移与循环动画 ─────────────────────────────── */
+/* ── 14. 减少动态效果：去掉位移、缩放与循环动画 ───────────────────────── */
 @media (prefers-reduced-motion: reduce) {
-  .bw-hero {
+  .bw-hero,
+  :where([role='menu'], [role='listbox']) {
     animation: none;
+  }
+  body :where(button, [role='button']):active,
+  :where([data-row-key^='session:'], [class*='panelRow']):active {
+    scale: none;
   }
   :where(*, *::before, *::after) {
     animation-duration: 1ms;
@@ -1572,7 +1661,7 @@ button { font: inherit; }
     <span class="pv-bar-note">皮肤样张 · 由 client.js 构建产物生成，无外部请求</span>
   </div>
   <div class="pv-bar-trail">
-    <span class="pv-bar-meta">v2.0.0 · 147 tokens · skin 309.1 KB</span>
+    <span class="pv-bar-meta">v2.0.1 · 150 tokens · skin 312.2 KB</span>
     <div class="pv-switch" role="group" aria-label="配色">
       <button type="button" data-theme-set="light" aria-pressed="true">浅色</button>
       <button type="button" data-theme-set="dark" aria-pressed="false">深色</button>
@@ -1648,7 +1737,7 @@ button { font: inherit; }
         </div>
 
         <h1>线上线：三档圆角，一套浮层</h1>
-        <p>这一轮只做界面：147 个 <code>--dsw-alias-*</code> 别名 token 叠在 DSH 自带的两套主题之上，组件一行不改，只换颜色、形状与文字层级。</p>
+        <p>这一轮只做界面：150 个 <code>--dsw-alias-*</code> 别名 token 叠在 DSH 自带的两套主题之上，组件一行不改，只换颜色、形状与文字层级。</p>
         <p>v6.3 把载体分成两条线，DSH 的 Web 界面属于线上线——容器 12、控件 8、嵌一层减 4；浮层是不透明表面 + 1px 发丝线 + 2px 深青顶线；显示层换 BW Display，数字换 Archivo。</p>
 
         <h2>这一轮落地了什么</h2>
@@ -1691,7 +1780,7 @@ body {
           <div class="x-callHeader">apply_theme</div>
           <div class="pv-call-body">
             <span class="x-fileLink">client.js</span>
-            <span class="x-summary">147 个 token 覆写</span>
+            <span class="x-summary">150 个 token 覆写</span>
             <span class="x-diffAdded">+128</span>
             <span class="x-diffRemoved">−64</span>
             <span class="x-timestamp">2.4s</span>
@@ -1706,7 +1795,7 @@ body {
 
         <div data-terminal>
           <pre class="pv-term-body">$ node scripts/build.mjs
-client.js written: 353637 bytes, 147 theme tokens
+client.js written: 357332 bytes, 150 theme tokens
 ✓ placeholder check passed</pre>
         </div>
       </div>
@@ -1748,7 +1837,7 @@ client.js written: 353637 bytes, 147 theme tokens
         </div>
         <pre>$ node scripts/build-preview.mjs
 docs/preview.html · 单文件 · 无外部请求
-147 tokens · skin 309.1 KB</pre>
+150 tokens · skin 312.2 KB</pre>
       </div>
     </div>
   </aside>
@@ -1790,7 +1879,7 @@ docs/preview.html · 单文件 · 无外部请求
 </section>
 
 <footer class="pv-foot">
-  <span>由 scripts/build-preview.mjs 生成：THEME_TOKENS 147 个 · SKIN 310913 字符 · client VERSION 2.0.0。请勿手改。</span>
+  <span>由 scripts/build-preview.mjs 生成：THEME_TOKENS 150 个 · SKIN 313679 字符 · client VERSION 2.0.1。请勿手改。</span>
   <span>html[data-theme] 切换浅深；?theme=dark 供截图脚本使用。</span>
 </footer>
 

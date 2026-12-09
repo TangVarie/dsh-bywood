@@ -1,6 +1,6 @@
 {
   "name": "bywood-dsh-theme",
-  "version": "2.0.0",
+  "version": "2.0.1",
   "description": "芭梧 BYWOOD 视觉系统：按 Gemini / Antigravity 设计语言重绘 DeepSeek Harness 界面，保留芭梧标志与重点色",
   "type": "module",
   "exports": {
