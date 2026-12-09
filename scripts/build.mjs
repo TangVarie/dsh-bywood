@@ -97,6 +97,15 @@ const KEY_OVERRIDES = {
 
 /** Tokens the spec's map does not list; every value is a spec role or a key colour. */
 const EXTRA = {
+  '--dsw-alias-bg-mask-1': v('rgb(18 19 23 / 0.36)', 'rgb(0 0 0 / 0.55)'),
+  '--dsw-linear-gradient-think': v(
+    'linear-gradient(180deg, #faf9f9 20.19%, rgb(250 249 249 / 0) 100%)',
+    'linear-gradient(180deg, #0f0f0f 20.19%, rgb(15 15 15 / 0) 100%)',
+  ),
+  '--dsw-linear-think-select': v(
+    'linear-gradient(180deg, #f2f0f0 20.19%, rgb(242 240 240 / 0) 100%)',
+    'linear-gradient(180deg, #171717 20.19%, rgb(23 23 23 / 0) 100%)',
+  ),
   '--dsw-alias-bg-skeleton': ROLE.hover,
   '--dsw-alias-card-tile-fill': ROLE.dim,
   '--dsw-alias-label-on-color': v('#ffffff', '#0f0f0f'),

@@ -112,16 +112,31 @@ window.__ModuleLoader__.load({
         h('span', { className: 'bw-name-en' }, 'BYWOOD'))
     }
 
+    /** Quiet time-of-day greeting + date for the blank-session hero. */
+    function heroGreeting() {
+      const now = new Date()
+      const hour = now.getHours()
+      const greet = hour >= 5 && hour < 11 ? '早安'
+        : hour >= 11 && hour < 14 ? '午安'
+        : hour >= 14 && hour < 18 ? '下午好'
+        : hour >= 18 && hour < 23 ? '晚上好'
+        : '夜深了'
+      const weekdays = ['周日', '周一', '周二', '周三', '周四', '周五', '周六']
+      return `${greet} · ${now.getMonth() + 1}月${now.getDate()}日 ${weekdays[now.getDay()]}`
+    }
+
     /**
      * The empty-session opener: a compact brand lockup (mountain mark + wordmark)
-     * above BYWOOD's own slogan; DSH's own headline text is hidden in CSS.
+     * above BYWOOD's own slogan and a quiet time-aware greeting; DSH's own
+     * headline text is hidden in CSS.
      */
     function BywoodHero() {
       return h('div', { className: 'bw-hero' },
         h('div', { className: 'bw-hero-lockup' },
-          h(BywoodIcon, { size: 32 }),
-          h(BywoodWordmark, { height: 24 })),
-        h('p', { className: 'bw-hero-slogan' }, '结构性复利 AI 工作台'))
+          h(BywoodIcon, { size: 28 }),
+          h(BywoodWordmark, { height: 20 })),
+        h('p', { className: 'bw-hero-slogan' }, '结构性复利 AI 工作台'),
+        h('p', { className: 'bw-hero-meta' }, heroGreeting()))
     }
 
     /** Slot `sidebar.brand.mark` and `conversation.hero.brand.mark`. */

@@ -78,7 +78,7 @@ body {
   --dsw-alias-scrollbar-hover-l1: rgb(0 0 0 / 0.16);
   --dsw-alias-scrollbar-hover-l2: rgb(0 0 0 / 0.16);
   --dsw-specific-sidebar-fill: #ffffff;
-  --dsw-specific-sidebar-nav-item-active: #f2f0f0;
+  --dsw-specific-sidebar-nav-item-active: #E3EFEF;
   --dsw-specific-sidebar-nav-item-active-accent: #E3EFEF;
   --dsw-specific-input-major: #ffffff;
   --dsw-specific-bubble: #f2f0f0;
@@ -228,7 +228,7 @@ html[data-theme='dark'] body {
   --dsw-alias-scrollbar-hover-l1: rgb(230 230 230 / 0.16);
   --dsw-alias-scrollbar-hover-l2: rgb(230 230 230 / 0.16);
   --dsw-specific-sidebar-fill: #1f1f1f;
-  --dsw-specific-sidebar-nav-item-active: #171717;
+  --dsw-specific-sidebar-nav-item-active: #163B39;
   --dsw-specific-sidebar-nav-item-active-accent: #163B39;
   --dsw-specific-input-major: #1f1f1f;
   --dsw-specific-bubble: #171717;
@@ -516,10 +516,16 @@ html[data-theme='dark'] body {
    取值来自 docs/palette.json：标志青 #7ED1CD、深青 #1E5754、亮青 #6AC1BD、
    淡青 #E3EFEF、墨青 #163B39、赭石 #B8502F、深色赭 #D97E55。 */
 :root {
-  --ui-accent:           light-dark(#7ED1CD, #7ED1CD); /* 发送按钮底：标志青做底，上面压墨字 */
+  --ui-accent:           light-dark(#7ED1CD, #6AC1BD); /* 发送按钮底：标志青 / 深色亮青，上面一律压墨字 */
+  --ui-on-accent:        #0f0f0f;                      /* 青面上的墨字与图标（亮青/标志青上对比度 ≥ 8.8:1） */
   --ui-accent-container: light-dark(#E3EFEF, #163B39);
   --ui-accent-fixed:     light-dark(#1E5754, #6AC1BD); /* 角标、状态点、进度头 */
   --ui-link:             light-dark(#B8502F, #D97E55); /* 赭石：链接与信号 */
+}
+/* 确保 DSH 深色模式和本地预览页都能正确翻转 light-dark() */
+html[data-theme='dark'],
+html:has(body[data-ds-dark-theme]) {
+  color-scheme: dark;
 }
 
 /* ───────────── 14. 字阶 [G] ─────────────
@@ -592,6 +598,26 @@ html:root {
   --dsh-font-family-code-default: var(--ui-font-code);
 }
 
+/* ── 1b. 正文字号：对话区与输入框最小 17px ───────────────────────────────
+   DSH 把 --dsh-content-font-size 作为内联样式写在 body 上（默认 14），样式表
+   改不了 body 本身，但可以在下层重新声明。这里先在 body 上读出用户值，再在
+   对话区与输入框上把它抬到 max(17px, 用户值)：用户调得更大仍然生效，调小则
+   被抬到 17。工作区域（工具卡、文件卡、终端、队列）保持用户原值，不跟着放大。 */
+html:root body {
+  --bw-user-size: var(--dsh-content-font-size, 14px);
+  --bw-content-size: max(17px, var(--bw-user-size));
+  --bw-content-delta: calc(var(--bw-content-size) - 14px);
+}
+html body [data-conversation-content],
+html body [data-composer-card] {
+  --dsh-content-font-size: var(--bw-content-size);
+  --dsh-content-font-delta: var(--bw-content-delta);
+}
+html body [data-conversation-content] :where([data-chat-call-id], [data-changed-files], [data-terminal], [data-dockkit-pane], [data-turn-process], [data-step-process], [data-queue-dock]) {
+  --dsh-content-font-size: var(--bw-user-size);
+  --dsh-content-font-delta: calc(var(--bw-user-size) - 14px);
+}
+
 /* ── 2. 面与阴影：零偏移、大模糊、极低透明度；输入框是唯一带纵向偏移的 ── */
 body,
 body * {
@@ -646,7 +672,7 @@ body {
 [data-composer-card] {
   --dsw-radius-panel: var(--ui-radius-xl-inc);
   --dsw-alias-button-info-fill: var(--ui-accent);
-  --dsw-alias-label-on-color: var(--ui-on-surface);
+  --dsw-alias-label-on-color: var(--ui-on-accent);
   min-height: var(--ui-composer-min-height);
 }
 [data-composer-placeholder],
@@ -663,69 +689,77 @@ body {
   color: var(--ui-on-surface);
 }
 
-/* ── 7. 回答正文：不加气泡不加卡片，直接排在画布上 ───────────────────── */
-[data-conversation-content] {
+/* ── 7. 回答正文：不加气泡不加卡片，直接排在画布上 ─────────────────────
+   DSH 的 markdown 样式用 font 简写（var(--dsw-font-markdown-h*)），并且它的
+   样式表可能晚于插件注入：只写 font-weight / font-size 会被简写盖掉。所以这里
+   直接覆盖那几个变量，并给正文的选择器加一层 html body 提高优先级。
+   字号沿用 DSH 的 --dsh-content-font-delta：用户调字号时标题跟着走。 */
+html:root body {
+  --dsw-font-markdown-h1: 400 calc(28px + var(--bw-content-delta, 0px)) / calc(36px + var(--bw-content-delta, 0px)) var(--ui-font-text);
+  --dsw-font-markdown-h2: 400 calc(24px + var(--bw-content-delta, 0px)) / calc(28px + var(--bw-content-delta, 0px)) var(--ui-font-text);
+  --dsw-font-markdown-h3: 500 calc(20px + var(--bw-content-delta, 0px)) / calc(24px + var(--bw-content-delta, 0px)) var(--ui-font-text);
+  --dsw-font-markdown-h4: 500 calc(17px + var(--bw-content-delta, 0px)) / calc(24px + var(--bw-content-delta, 0px)) var(--ui-font-text);
+  --dsw-font-markdown-base-strong: 500 calc(17px + var(--bw-content-delta, 0px)) / calc(24px + var(--bw-content-delta, 0px)) var(--ui-font-text);
+}
+/* 中日韩行高（tokens.css §14）：标题与正文行距单独加高，避免汉字贴行 */
+html:root:where(:lang(zh), :lang(ja), :lang(ko)) body {
+  --dsw-font-markdown-h1: 400 calc(28px + var(--bw-content-delta, 0px)) / calc(38px + var(--bw-content-delta, 0px)) var(--ui-font-text);
+  --dsw-font-markdown-h2: 400 calc(24px + var(--bw-content-delta, 0px)) / calc(34px + var(--bw-content-delta, 0px)) var(--ui-font-text);
+  --dsw-font-markdown-h3: 500 calc(20px + var(--bw-content-delta, 0px)) / calc(29px + var(--bw-content-delta, 0px)) var(--ui-font-text);
+  --dsw-font-markdown-h4: 500 calc(17px + var(--bw-content-delta, 0px)) / calc(26px + var(--bw-content-delta, 0px)) var(--ui-font-text);
+  --dsw-font-markdown-base-strong: 500 calc(17px + var(--bw-content-delta, 0px)) / calc(26px + var(--bw-content-delta, 0px)) var(--ui-font-text);
+}
+html body [data-conversation-content] {
   color: var(--ui-on-surface);
 }
-[data-conversation-content] :where(p, li, td, th, dt, dd) {
+html body [data-conversation-content] :where(p, li, td, th, dt, dd) {
   font-variation-settings: "wght" 400, "wdth" 92, "ROND" 0;
 }
-[data-conversation-content] p {
+html body [data-conversation-content] p {
   margin: 0 0 var(--ui-space-l);
 }
-[data-conversation-content] p:last-child {
+html body [data-conversation-content] p:last-child {
   margin-bottom: 0;
 }
 
-/* 7.1 标题：字号越大字重越轻 */
-[data-conversation-content] :where(h1, h2, h3, h4, h5, h6) {
+/* 7.1 标题：字号越大字重越轻（字重与字宽由上面的变量给定，这里只补可变轴） */
+html body [data-conversation-content] :where(h1, h2, h3, h4, h5, h6) {
   margin: var(--ui-space-xxl) 0 var(--ui-space-l);
   letter-spacing: 0;
   color: var(--ui-on-surface);
-  font-weight: 400;
 }
-[data-conversation-content] h1 {
-  font-size: 28px;
-  line-height: 36px;
+html body [data-conversation-content] :where(h1, h2) {
   font-variation-settings: "wght" 350, "wdth" 100, "ROND" 20;
 }
-[data-conversation-content] h2 {
-  font-size: 24px;
-  line-height: 28px;
+html body [data-conversation-content] h2 {
   font-variation-settings: "wght" 380, "wdth" 100, "ROND" 20;
 }
-[data-conversation-content] h3 {
-  font-size: 20px;
-  line-height: 24px;
-  font-weight: 500;
-  font-variation-settings: "wght" 470, "wdth" 94, "ROND" 20;
-}
-[data-conversation-content] :where(h4, h5, h6) {
-  font-size: 17px;
-  line-height: 24px;
-  font-weight: 500;
+html body [data-conversation-content] :where(h3, h4, h5, h6) {
   font-variation-settings: "wght" 470, "wdth" 94, "ROND" 20;
 }
 
-/* 7.2 强调：全系统最重只到 540 */
-[data-conversation-content] :where(strong, b) {
+/* 7.2 强调：全系统最重只到 540。标题内部的 strong 继承标题字重（DSH 的
+   markdown 渲染器把标题文字包在 strong 里，不排除的话标题会被拉回 600）。 */
+html body [data-conversation-content] :where(strong, b):not(:where(h1, h2, h3, h4, h5, h6) *) {
   font-weight: 600;
   font-variation-settings: "wght" 540, "wdth" 92, "ROND" 0;
   font-synthesis-weight: none;
 }
 
-/* 7.3 无序列表：9px 空心圆环（线宽 1.3），文字缩进 36，项间距 12 */
-[data-conversation-content] :where(ul, ol) {
+/* 7.3 无序列表：9px 空心圆环（线宽 1.3），文字缩进 36，项间距 12。
+   只作用于回答正文里的列表：工具调用卡、文件改动卡、终端、右侧面板里的
+   ul/li 是工作区域，按 Antigravity 的密度排，不套圆环。 */
+html body [data-conversation-content] :where(ul, ol):not(:where([data-changed-files], [data-chat-call-id], [data-terminal], [data-dockkit-pane], [data-turn-process], [data-step-process], [data-queue-dock], [data-composer-card], [data-composer-seat], [data-input-dock]) *) {
   margin: 0 0 var(--ui-space-l);
   padding: 0;
   list-style: none;
 }
-[data-conversation-content] ul > li {
+html body [data-conversation-content] ul:not(:where([data-changed-files], [data-chat-call-id], [data-terminal], [data-dockkit-pane], [data-turn-process], [data-step-process], [data-queue-dock], [data-composer-card], [data-composer-seat], [data-input-dock]) *) > li {
   position: relative;
   margin-bottom: var(--ui-space-m);
   padding-left: 36px;
 }
-[data-conversation-content] ul > li::before {
+html body [data-conversation-content] ul:not(:where([data-changed-files], [data-chat-call-id], [data-terminal], [data-dockkit-pane], [data-turn-process], [data-step-process], [data-queue-dock], [data-composer-card], [data-composer-seat], [data-input-dock]) *) > li::before {
   content: '';
   position: absolute;
   left: 0;
@@ -737,21 +771,21 @@ body {
   border-radius: 50%;
   corner-shape: round;
 }
-[data-conversation-content] ul ul > li::before {
+html body [data-conversation-content] ul:not(:where([data-changed-files], [data-chat-call-id], [data-terminal], [data-dockkit-pane], [data-turn-process], [data-step-process], [data-queue-dock], [data-composer-card], [data-composer-seat], [data-input-dock]) *) ul > li::before {
   border-style: dashed;
 }
 
 /* 7.4 有序列表：数字后面不带点，文字缩进 22 */
-[data-conversation-content] ol {
+html body [data-conversation-content] ol:not(:where([data-changed-files], [data-chat-call-id], [data-terminal], [data-dockkit-pane], [data-turn-process], [data-step-process], [data-queue-dock], [data-composer-card], [data-composer-seat], [data-input-dock]) *) {
   counter-reset: bw-ordered;
 }
-[data-conversation-content] ol > li {
+html body [data-conversation-content] ol:not(:where([data-changed-files], [data-chat-call-id], [data-terminal], [data-dockkit-pane], [data-turn-process], [data-step-process], [data-queue-dock], [data-composer-card], [data-composer-seat], [data-input-dock]) *) > li {
   position: relative;
   margin-bottom: var(--ui-space-m);
   padding-left: 22px;
   counter-increment: bw-ordered;
 }
-[data-conversation-content] ol > li::before {
+html body [data-conversation-content] ol:not(:where([data-changed-files], [data-chat-call-id], [data-terminal], [data-dockkit-pane], [data-turn-process], [data-step-process], [data-queue-dock], [data-composer-card], [data-composer-seat], [data-input-dock]) *) > li::before {
   content: counter(bw-ordered);
   position: absolute;
   left: 0;
@@ -760,33 +794,52 @@ body {
   font-variant-numeric: tabular-nums;
 }
 
-/* 7.5 表格：无外框、无底色、无圆角、表头不加粗，只有行间细线 */
-[data-conversation-content] table {
+/* 7.5 表格：无外框、无底色、无圆角、表头不加粗；行间细线在相邻列之间断开，
+   末行无线（对齐 reference.html 的 Gemini 表格做法） */
+html body [data-conversation-content] table {
   width: 100%;
   margin: 0 0 var(--ui-space-l);
   border: 0;
-  border-collapse: collapse;
+  border-collapse: separate;
+  border-spacing: 0;
   background: none;
   border-radius: 0;
 }
-[data-conversation-content] :where(th, td) {
-  padding: var(--ui-space-s) var(--ui-space-m);
+html body [data-conversation-content] :where(th, td) {
+  position: relative;
+  padding: var(--ui-space-m);
   border: 0;
   font-weight: 400;
-  text-align: left;
+  text-align: start;
+  vertical-align: top;
 }
-[data-conversation-content] :where(th, td):first-child {
-  padding-left: 0;
+html body [data-conversation-content] :where(th, td):first-child {
+  padding-inline-start: 0;
 }
-[data-conversation-content] :where(th, td):last-child {
-  padding-right: 0;
+html body [data-conversation-content] :where(th, td):last-child {
+  padding-inline-end: 0;
 }
-[data-conversation-content] tbody tr:not(:last-child) :where(th, td) {
-  border-bottom: 1px solid var(--ui-on-surface-low);
+html body [data-conversation-content] :where(th, td)::after {
+  content: '';
+  position: absolute;
+  bottom: 0;
+  inset-inline: var(--ui-space-m);
+  height: var(--dsh-hairline-width, 1px);
+  background: var(--ui-on-surface-low);
+  pointer-events: none;
+}
+html body [data-conversation-content] :where(th, td):first-child::after {
+  inset-inline-start: 0;
+}
+html body [data-conversation-content] :where(th, td):last-child::after {
+  inset-inline-end: 0;
+}
+html body [data-conversation-content] tbody tr:last-child :where(th, td)::after {
+  display: none;
 }
 
 /* 7.6 行内代码：代码字体 15px，圆角 12，内边距 4 / 6，陷下的面做底 */
-[data-conversation-content] :not(pre) > code {
+html body [data-conversation-content] :not(pre) > code {
   padding: 4px 6px;
   border: 0;
   border-radius: var(--ui-radius-md);
@@ -798,7 +851,7 @@ body {
 }
 
 /* 7.7 引用：代码字体斜体，左侧一列圆点，文字缩进 32 */
-[data-conversation-content] blockquote {
+html body [data-conversation-content] blockquote {
   margin: 0 0 var(--ui-space-l);
   padding: 0 0 0 32px;
   border: 0;
@@ -810,8 +863,24 @@ body {
   font-style: italic;
 }
 
-/* 7.8 代码块：明暗两种模式下都是深色，圆角 16，13px / 20px */
-[data-conversation-content] pre {
+/* 7.8 代码块：明暗两种模式下都是深色，圆角 16，13px / 20px。
+   同时把 DSH 的 shiki 语法变量统一映射到深色代码色板，解决浅色模式下
+   暗底配暗字的问题。 */
+html:root,
+html:root body[data-ds-dark-theme] {
+  --shiki-foreground: var(--ui-code-text);
+  --shiki-background: var(--ui-code-surface);
+  --shiki-token-constant: var(--ui-code-blue);
+  --shiki-token-string: var(--ui-code-green);
+  --shiki-token-comment: var(--ui-code-grey);
+  --shiki-token-keyword: var(--ui-code-purple);
+  --shiki-token-parameter: var(--ui-code-yellow);
+  --shiki-token-function: var(--ui-code-turquoise);
+  --shiki-token-string-expression: var(--ui-code-citron);
+  --shiki-token-punctuation: var(--ui-code-text);
+  --shiki-token-link: var(--ui-code-blue);
+}
+html body [data-conversation-content] pre {
   margin: 0 0 var(--ui-space-l);
   padding: var(--ui-space-l);
   border: 0;
@@ -823,21 +892,21 @@ body {
   line-height: 20px;
   overflow-x: auto;
 }
-[data-conversation-content] pre code {
+html body [data-conversation-content] pre code {
   padding: 0;
   border: 0;
   background: none;
   color: inherit;
 }
-[data-conversation-content] :where([class*='banner'], [class*='_infostring_']) {
+html body [data-conversation-content] :where([class*='banner'], [class*='_infostring_']) {
   font-family: var(--ui-font-code);
   font-size: 13px;
   line-height: 20px;
   color: var(--ui-code-grey);
 }
 
-/* 7.9 链接：与正文同色靠下划线区分（DSH 已有悬停点状下划线） */
-[data-conversation-content] a {
+/* 7.9 链接：芭梧赭石色（与青色结构动作形成山—土双色分工） */
+html body [data-conversation-content] a {
   color: var(--ui-link);
 }
 
@@ -907,20 +976,30 @@ body {
   outline-offset: 2px;
 }
 
-/* ── 12. 模型正在工作：28×4 色谱条匀速循环（全界面唯一允许渐变的地方）── */
+/* ── 12. 模型正在工作：28×4 色谱条匀速循环（全界面唯一允许渐变的地方）──
+   DSH 的结构是 .runningIcon（14×14 的图标盒，position: relative）里面放两层
+   鲸鱼元素，都用 inset: 0 铺满盒子；直接给它们设宽高会被钉在盒子顶部。这里
+   隐藏两层鲸鱼，在图标盒上用伪元素画一条垂直居中的色谱条，并把盒子放宽到 28。 */
+[class*='runningIcon'] {
+  width: 28px;
+}
 [class*='runningWhaleAnimated'],
 [class*='runningWhaleStill'] {
-  width: 28px;
+  display: none;
+}
+[class*='runningIcon']::after {
+  content: '';
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: 50%;
   height: 4px;
+  margin-top: -2px;
   border-radius: var(--ui-radius-full);
   corner-shape: round;
   background: var(--ui-spectrum);
   background-size: 200% 100%;
   animation: bw-spectrum-loop 2s linear infinite;
-}
-[class*='runningWhaleAnimated'] *,
-[class*='runningWhaleStill'] * {
-  display: none;
 }
 @keyframes bw-spectrum-loop {
   from {
@@ -938,6 +1017,7 @@ body {
   justify-content: center;
   flex: none;
   overflow: hidden;
+  border-radius: var(--ui-radius-sm);
   background: var(--ui-accent);
 }
 .bw-icon > svg {
@@ -946,7 +1026,7 @@ body {
   height: 100%;
 }
 .bw-icon > svg path {
-  fill: var(--ui-on-surface);
+  fill: var(--ui-on-accent);
 }
 .bw-wordmark {
   display: block;
@@ -974,27 +1054,73 @@ body {
   font-variation-settings: "wght" 400, "wdth" 92, "ROND" 0;
   color: var(--ui-on-surface-variant);
 }
+/* 空会话封面：隐藏 DSH 自带问候语、"预览版"徽标和像素鲸鱼画布，只留芭梧的
+   标识与自家 slogan（结构性复利 AI 工作台），按规范大标题字阶居中排布。
+   钩子取自实机 DOM 的类名子串（CSS Module 类名格式为 <hash>_<name>）。 */
+[class*='headline'] {
+  flex-direction: column;
+  align-items: center;
+  margin-bottom: var(--ui-space-l);
+}
+[class*='headline'] [class*='titleGroup'],
+[class*='previewBadge'],
+[data-home-whale] {
+  display: none;
+}
 .bw-hero {
   display: flex;
   flex-direction: column;
   align-items: center;
-  gap: var(--ui-space-l);
-  width: 100%;
-  padding: var(--ui-space-xxxl) 0;
+  gap: var(--ui-space-s);
+  animation: bw-hero-enter var(--ui-dur-medium-4) var(--ui-ease-decelerate) both;
 }
-.bw-hero-wordmark {
-  display: flex;
+.bw-hero-lockup {
+  display: inline-flex;
+  flex-direction: row;
   align-items: center;
   justify-content: center;
-  width: 100%;
+  gap: var(--ui-space-s);
+  margin-bottom: var(--ui-space-xs);
 }
-.bw-hero-wordmark .bw-wordmark {
-  width: min(100%, 420px);
-  height: auto;
+.bw-hero .bw-wordmark {
+  height: 20px;
+  width: auto;
+}
+.bw-hero-slogan {
+  margin: 0;
+  font-size: 32px;
+  line-height: 43px;
+  font-weight: 400;
+  font-variation-settings: "wght" 360, "wdth" 100, "ROND" 100;
+  color: var(--ui-on-surface);
+  text-align: center;
+}
+.bw-hero-meta {
+  margin: 0;
+  font-size: 13px;
+  line-height: 21px;
+  font-weight: 400;
+  font-variation-settings: "wght" 370, "wdth" 92, "ROND" 0;
+  font-variant-numeric: tabular-nums;
+  color: var(--ui-on-surface-variant);
+  text-align: center;
+}
+@keyframes bw-hero-enter {
+  from {
+    opacity: 0;
+    translate: 0 12px;
+  }
+  to {
+    opacity: 1;
+    translate: 0 0;
+  }
 }
 
 /* ── 14. 减少动态效果：去掉位移与循环动画 ─────────────────────────────── */
 @media (prefers-reduced-motion: reduce) {
+  .bw-hero {
+    animation: none;
+  }
   :where(*, *::before, *::after) {
     animation-duration: 1ms;
     animation-iteration-count: 1;
@@ -1446,7 +1572,7 @@ button { font: inherit; }
     <span class="pv-bar-note">皮肤样张 · 由 client.js 构建产物生成，无外部请求</span>
   </div>
   <div class="pv-bar-trail">
-    <span class="pv-bar-meta">v2.0.0 · 147 tokens · skin 300.9 KB</span>
+    <span class="pv-bar-meta">v2.0.0 · 147 tokens · skin 309.1 KB</span>
     <div class="pv-switch" role="group" aria-label="配色">
       <button type="button" data-theme-set="light" aria-pressed="true">浅色</button>
       <button type="button" data-theme-set="dark" aria-pressed="false">深色</button>
@@ -1580,7 +1706,7 @@ body {
 
         <div data-terminal>
           <pre class="pv-term-body">$ node scripts/build.mjs
-client.js written: 344735 bytes, 147 theme tokens
+client.js written: 353637 bytes, 147 theme tokens
 ✓ placeholder check passed</pre>
         </div>
       </div>
@@ -1622,7 +1748,7 @@ client.js written: 344735 bytes, 147 theme tokens
         </div>
         <pre>$ node scripts/build-preview.mjs
 docs/preview.html · 单文件 · 无外部请求
-147 tokens · skin 300.9 KB</pre>
+147 tokens · skin 309.1 KB</pre>
       </div>
     </div>
   </aside>
@@ -1664,7 +1790,7 @@ docs/preview.html · 单文件 · 无外部请求
 </section>
 
 <footer class="pv-foot">
-  <span>由 scripts/build-preview.mjs 生成：THEME_TOKENS 147 个 · SKIN 303817 字符 · client VERSION 2.0.0。请勿手改。</span>
+  <span>由 scripts/build-preview.mjs 生成：THEME_TOKENS 147 个 · SKIN 310913 字符 · client VERSION 2.0.0。请勿手改。</span>
   <span>html[data-theme] 切换浅深；?theme=dark 供截图脚本使用。</span>
 </footer>
 

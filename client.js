@@ -284,6 +284,18 @@ window.__ModuleLoader__.load({
     "light": "cubic-bezier(0.2, 0, 0, 1)",
     "dark": "cubic-bezier(0.2, 0, 0, 1)"
   },
+  "--dsw-alias-bg-mask-1": {
+    "light": "rgb(18 19 23 / 0.36)",
+    "dark": "rgb(0 0 0 / 0.55)"
+  },
+  "--dsw-linear-gradient-think": {
+    "light": "linear-gradient(180deg, #faf9f9 20.19%, rgb(250 249 249 / 0) 100%)",
+    "dark": "linear-gradient(180deg, #0f0f0f 20.19%, rgb(15 15 15 / 0) 100%)"
+  },
+  "--dsw-linear-think-select": {
+    "light": "linear-gradient(180deg, #f2f0f0 20.19%, rgb(242 240 240 / 0) 100%)",
+    "dark": "linear-gradient(180deg, #171717 20.19%, rgb(23 23 23 / 0) 100%)"
+  },
   "--dsw-alias-bg-skeleton": {
     "light": "rgb(0 0 0 / 0.08)",
     "dark": "rgb(230 230 230 / 0.08)"
@@ -712,16 +724,31 @@ window.__ModuleLoader__.load({
         h('span', { className: 'bw-name-en' }, 'BYWOOD'))
     }
 
+    /** Quiet time-of-day greeting + date for the blank-session hero. */
+    function heroGreeting() {
+      const now = new Date()
+      const hour = now.getHours()
+      const greet = hour >= 5 && hour < 11 ? '早安'
+        : hour >= 11 && hour < 14 ? '午安'
+        : hour >= 14 && hour < 18 ? '下午好'
+        : hour >= 18 && hour < 23 ? '晚上好'
+        : '夜深了'
+      const weekdays = ['周日', '周一', '周二', '周三', '周四', '周五', '周六']
+      return `${greet} · ${now.getMonth() + 1}月${now.getDate()}日 ${weekdays[now.getDay()]}`
+    }
+
     /**
      * The empty-session opener: a compact brand lockup (mountain mark + wordmark)
-     * above BYWOOD's own slogan; DSH's own headline text is hidden in CSS.
+     * above BYWOOD's own slogan and a quiet time-aware greeting; DSH's own
+     * headline text is hidden in CSS.
      */
     function BywoodHero() {
       return h('div', { className: 'bw-hero' },
         h('div', { className: 'bw-hero-lockup' },
-          h(BywoodIcon, { size: 32 }),
-          h(BywoodWordmark, { height: 24 })),
-        h('p', { className: 'bw-hero-slogan' }, '结构性复利 AI 工作台'))
+          h(BywoodIcon, { size: 28 }),
+          h(BywoodWordmark, { height: 20 })),
+        h('p', { className: 'bw-hero-slogan' }, '结构性复利 AI 工作台'),
+        h('p', { className: 'bw-hero-meta' }, heroGreeting()))
     }
 
     /** Slot `sidebar.brand.mark` and `conversation.hero.brand.mark`. */
@@ -929,10 +956,16 @@ window.__ModuleLoader__.load({
    取值来自 docs/palette.json：标志青 #7ED1CD、深青 #1E5754、亮青 #6AC1BD、
    淡青 #E3EFEF、墨青 #163B39、赭石 #B8502F、深色赭 #D97E55。 */
 :root {
-  --ui-accent:           light-dark(#7ED1CD, #7ED1CD); /* 发送按钮底：标志青做底，上面压墨字 */
+  --ui-accent:           light-dark(#7ED1CD, #6AC1BD); /* 发送按钮底：标志青 / 深色亮青，上面一律压墨字 */
+  --ui-on-accent:        #0f0f0f;                      /* 青面上的墨字与图标（亮青/标志青上对比度 ≥ 8.8:1） */
   --ui-accent-container: light-dark(#E3EFEF, #163B39);
   --ui-accent-fixed:     light-dark(#1E5754, #6AC1BD); /* 角标、状态点、进度头 */
   --ui-link:             light-dark(#B8502F, #D97E55); /* 赭石：链接与信号 */
+}
+/* 确保 DSH 深色模式和本地预览页都能正确翻转 light-dark() */
+html[data-theme='dark'],
+html:has(body[data-ds-dark-theme]) {
+  color-scheme: dark;
 }
 
 /* ───────────── 14. 字阶 [G] ─────────────
@@ -1079,7 +1112,7 @@ body {
 [data-composer-card] {
   --dsw-radius-panel: var(--ui-radius-xl-inc);
   --dsw-alias-button-info-fill: var(--ui-accent);
-  --dsw-alias-label-on-color: var(--ui-on-surface);
+  --dsw-alias-label-on-color: var(--ui-on-accent);
   min-height: var(--ui-composer-min-height);
 }
 [data-composer-placeholder],
@@ -1108,6 +1141,14 @@ html:root body {
   --dsw-font-markdown-h4: 500 calc(17px + var(--bw-content-delta, 0px)) / calc(24px + var(--bw-content-delta, 0px)) var(--ui-font-text);
   --dsw-font-markdown-base-strong: 500 calc(17px + var(--bw-content-delta, 0px)) / calc(24px + var(--bw-content-delta, 0px)) var(--ui-font-text);
 }
+/* 中日韩行高（tokens.css §14）：标题与正文行距单独加高，避免汉字贴行 */
+html:root:where(:lang(zh), :lang(ja), :lang(ko)) body {
+  --dsw-font-markdown-h1: 400 calc(28px + var(--bw-content-delta, 0px)) / calc(38px + var(--bw-content-delta, 0px)) var(--ui-font-text);
+  --dsw-font-markdown-h2: 400 calc(24px + var(--bw-content-delta, 0px)) / calc(34px + var(--bw-content-delta, 0px)) var(--ui-font-text);
+  --dsw-font-markdown-h3: 500 calc(20px + var(--bw-content-delta, 0px)) / calc(29px + var(--bw-content-delta, 0px)) var(--ui-font-text);
+  --dsw-font-markdown-h4: 500 calc(17px + var(--bw-content-delta, 0px)) / calc(26px + var(--bw-content-delta, 0px)) var(--ui-font-text);
+  --dsw-font-markdown-base-strong: 500 calc(17px + var(--bw-content-delta, 0px)) / calc(26px + var(--bw-content-delta, 0px)) var(--ui-font-text);
+}
 html body [data-conversation-content] {
   color: var(--ui-on-surface);
 }
@@ -1116,6 +1157,7 @@ html body [data-conversation-content] :where(p, li, td, th, dt, dd) {
 }
 html body [data-conversation-content] p {
   margin: 0 0 var(--ui-space-l);
+  text-wrap: pretty;
 }
 html body [data-conversation-content] p:last-child {
   margin-bottom: 0;
@@ -1125,6 +1167,7 @@ html body [data-conversation-content] p:last-child {
 html body [data-conversation-content] :where(h1, h2, h3, h4, h5, h6) {
   margin: var(--ui-space-xxl) 0 var(--ui-space-l);
   letter-spacing: 0;
+  text-wrap: balance;
   color: var(--ui-on-surface);
 }
 html body [data-conversation-content] :where(h1, h2) {
@@ -1193,29 +1236,48 @@ html body [data-conversation-content] ol:not(:where([data-changed-files], [data-
   font-variant-numeric: tabular-nums;
 }
 
-/* 7.5 表格：无外框、无底色、无圆角、表头不加粗，只有行间细线 */
+/* 7.5 表格：无外框、无底色、无圆角、表头不加粗；行间细线在相邻列之间断开，
+   末行无线（对齐 reference.html 的 Gemini 表格做法） */
 html body [data-conversation-content] table {
   width: 100%;
   margin: 0 0 var(--ui-space-l);
   border: 0;
-  border-collapse: collapse;
+  border-collapse: separate;
+  border-spacing: 0;
   background: none;
   border-radius: 0;
 }
 html body [data-conversation-content] :where(th, td) {
-  padding: var(--ui-space-s) var(--ui-space-m);
+  position: relative;
+  padding: var(--ui-space-m);
   border: 0;
   font-weight: 400;
-  text-align: left;
+  text-align: start;
+  vertical-align: top;
 }
 html body [data-conversation-content] :where(th, td):first-child {
-  padding-left: 0;
+  padding-inline-start: 0;
 }
 html body [data-conversation-content] :where(th, td):last-child {
-  padding-right: 0;
+  padding-inline-end: 0;
 }
-html body [data-conversation-content] tbody tr:not(:last-child) :where(th, td) {
-  border-bottom: 1px solid var(--ui-on-surface-low);
+html body [data-conversation-content] :where(th, td)::after {
+  content: '';
+  position: absolute;
+  bottom: 0;
+  inset-inline: var(--ui-space-m);
+  height: var(--dsh-hairline-width, 1px);
+  background: var(--ui-on-surface-low);
+  pointer-events: none;
+}
+html body [data-conversation-content] :where(th, td):first-child::after {
+  inset-inline-start: 0;
+}
+html body [data-conversation-content] :where(th, td):last-child::after {
+  inset-inline-end: 0;
+}
+html body [data-conversation-content] tbody tr:last-child :where(th, td)::after {
+  display: none;
 }
 
 /* 7.6 行内代码：代码字体 15px，圆角 12，内边距 4 / 6，陷下的面做底 */
@@ -1243,7 +1305,23 @@ html body [data-conversation-content] blockquote {
   font-style: italic;
 }
 
-/* 7.8 代码块：明暗两种模式下都是深色，圆角 16，13px / 20px */
+/* 7.8 代码块：明暗两种模式下都是深色，圆角 16，13px / 20px。
+   同时把 DSH 的 shiki 语法变量统一映射到深色代码色板，解决浅色模式下
+   暗底配暗字的问题。 */
+html:root,
+html:root body[data-ds-dark-theme] {
+  --shiki-foreground: var(--ui-code-text);
+  --shiki-background: var(--ui-code-surface);
+  --shiki-token-constant: var(--ui-code-blue);
+  --shiki-token-string: var(--ui-code-green);
+  --shiki-token-comment: var(--ui-code-grey);
+  --shiki-token-keyword: var(--ui-code-purple);
+  --shiki-token-parameter: var(--ui-code-yellow);
+  --shiki-token-function: var(--ui-code-turquoise);
+  --shiki-token-string-expression: var(--ui-code-citron);
+  --shiki-token-punctuation: var(--ui-code-text);
+  --shiki-token-link: var(--ui-code-blue);
+}
 html body [data-conversation-content] pre {
   margin: 0 0 var(--ui-space-l);
   padding: var(--ui-space-l);
@@ -1268,10 +1346,27 @@ html body [data-conversation-content] :where([class*='banner'], [class*='_infost
   line-height: 20px;
   color: var(--ui-code-grey);
 }
+/* 深色代码块顶部复制按钮：浅色模式下继承的次级色在深底上偏暗，显式提亮 */
+html body [data-conversation-content] :where([class*='banner'], [class*='_infostring_']) :where(button, [class*='copyButton']) {
+  color: var(--ui-code-grey);
+  transition: color var(--ui-dur-short-3) var(--ui-ease-standard);
+}
+@media (hover: hover) {
+  html body [data-conversation-content] :where([class*='banner'], [class*='_infostring_']) :where(button, [class*='copyButton']):hover {
+    color: var(--ui-code-text);
+  }
+}
 
-/* 7.9 链接：与正文同色靠下划线区分（DSH 已有悬停点状下划线） */
+/* 7.9 链接：芭梧赭石色（与青色结构动作形成山—土双色分工）；
+   分隔线：发丝高度 + 充裕留白，避免厚重横线切断文气 */
 html body [data-conversation-content] a {
   color: var(--ui-link);
+}
+html body [data-conversation-content] hr {
+  border: 0;
+  height: var(--dsh-hairline-width, 1px);
+  margin: var(--ui-space-xxl) 0;
+  background: var(--ui-on-surface-low);
 }
 
 /* ── 8. 工具调用列表：1px 细线外框、圆角 8、无阴影 ───────────────────── */
@@ -1315,6 +1410,9 @@ html body [data-conversation-content] a {
   border-radius: var(--ui-radius-xl);
   box-shadow: none;
 }
+:where([role='menu'], [role='listbox']) {
+  animation: bw-menu-enter var(--ui-dur-short-4) var(--ui-ease-decelerate) both;
+}
 :where([role='menuitem'], [role='option']) {
   min-height: var(--ui-menu-row);
   border-radius: var(--ui-radius-full);
@@ -1322,22 +1420,78 @@ html body [data-conversation-content] a {
   font-size: 13px;
   line-height: 17px;
   font-variation-settings: "wght" 400, "wdth" 92, "ROND" 0;
+  transition: background-color var(--ui-dur-short-3) var(--ui-ease-standard);
 }
 :where([role='tooltip']) {
   border-radius: var(--ui-radius-xs);
   font-size: 13px;
   line-height: 20px;
 }
+@keyframes bw-menu-enter {
+  from {
+    opacity: 0;
+    scale: 0.96;
+  }
+  to {
+    opacity: 1;
+    scale: 1;
+  }
+}
 
-/* ── 11. 按钮与焦点：单行控件是胶囊；焦点 2px 实线、外偏移 2px ───────── */
+/* ── 11. 按钮、手感与选中态：胶囊按钮 + 独立 scale 按压反馈 + 芭梧青选区 ──
+   使用独立的 CSS scale 属性而不是 transform，避免覆盖组件自带的定位/位移；
+   按下 100ms 轻缩，松手按 --ui-ease-standard 回弹，兼顾干脆的实体手感与零布局抖动。 */
 :where(button, [role='button']) {
   border-radius: var(--ui-radius-full);
   corner-shape: round;
-  transition: background-color var(--ui-dur-short-3) var(--ui-ease-standard);
+  transition: background-color var(--ui-dur-short-3) var(--ui-ease-standard),
+    color var(--ui-dur-short-3) var(--ui-ease-standard),
+    scale var(--ui-dur-short-2) var(--ui-ease-standard);
+}
+body :where(button, [role='button']):not(:disabled):not([aria-disabled='true']):active {
+  scale: 0.97;
+}
+:where([data-row-key^='session:'], [class*='panelRow']) {
+  transition: background-color var(--ui-dur-short-3) var(--ui-ease-standard),
+    scale var(--ui-dur-short-2) var(--ui-ease-standard);
+}
+:where([data-row-key^='session:'], [class*='panelRow']):active {
+  scale: 0.99;
 }
 :focus-visible {
   outline: 2px solid var(--ui-focus-ring);
   outline-offset: 2px;
+}
+
+/* 文本选区：用芭梧淡青/墨青替代系统生硬荧光蓝；深色代码块内用深青压墨字 */
+::selection {
+  background: var(--ui-accent-container);
+  color: var(--ui-on-surface);
+}
+[data-conversation-content] pre ::selection,
+[data-terminal] ::selection {
+  background: var(--ui-accent-fixed);
+  color: var(--ui-on-accent);
+}
+
+/* 底部统计条、计数行与时间戳：等宽数字，跳数和列表对齐不晃动 */
+:where([data-composer-stat], [class*='statCounts'], [class*='counts'], [class*='timeStart'], [class*='timeEnd'], [class*='hoverTime']) {
+  font-variant-numeric: tabular-nums;
+}
+
+/* 历史消息底部操作栏：把原版 80ms ease 的生硬闪现改成 150ms 标准曲线柔和浮现 */
+@media (hover: hover) {
+  [data-actions-reveal='hover'] [class*='actions'] {
+    transition: opacity var(--ui-dur-short-3) var(--ui-ease-standard);
+  }
+}
+
+/* 回到底部悬浮按钮：正圆胶囊 + 柔和悬停过渡 */
+[class*='toBottom'] {
+  border-radius: var(--ui-radius-full);
+  corner-shape: round;
+  transition: background-color var(--ui-dur-short-3) var(--ui-ease-standard),
+    scale var(--ui-dur-short-2) var(--ui-ease-standard);
 }
 
 /* ── 12. 模型正在工作：28×4 色谱条匀速循环（全界面唯一允许渐变的地方）──
@@ -1390,7 +1544,7 @@ html body [data-conversation-content] a {
   height: 100%;
 }
 .bw-icon > svg path {
-  fill: var(--ui-on-surface);
+  fill: var(--ui-on-accent);
 }
 .bw-wordmark {
   display: block;
@@ -1435,31 +1589,61 @@ html body [data-conversation-content] a {
   display: flex;
   flex-direction: column;
   align-items: center;
-  gap: var(--ui-space-m);
+  gap: var(--ui-space-s);
+  animation: bw-hero-enter var(--ui-dur-medium-4) var(--ui-ease-decelerate) both;
 }
 .bw-hero-lockup {
   display: inline-flex;
   flex-direction: row;
   align-items: center;
   justify-content: center;
-  gap: var(--ui-space-m);
+  gap: var(--ui-space-s);
+  margin-bottom: var(--ui-space-xs);
 }
 .bw-hero .bw-wordmark {
-  height: 24px;
+  height: 20px;
   width: auto;
 }
 .bw-hero-slogan {
   margin: 0;
   font-size: 32px;
-  line-height: 38px;
+  line-height: 43px;
   font-weight: 400;
   font-variation-settings: "wght" 360, "wdth" 100, "ROND" 100;
   color: var(--ui-on-surface);
   text-align: center;
 }
+.bw-hero-meta {
+  margin: 0;
+  font-size: 13px;
+  line-height: 21px;
+  font-weight: 400;
+  font-variation-settings: "wght" 370, "wdth" 92, "ROND" 0;
+  font-variant-numeric: tabular-nums;
+  color: var(--ui-on-surface-variant);
+  text-align: center;
+}
+@keyframes bw-hero-enter {
+  from {
+    opacity: 0;
+    translate: 0 12px;
+  }
+  to {
+    opacity: 1;
+    translate: 0 0;
+  }
+}
 
-/* ── 14. 减少动态效果：去掉位移与循环动画 ─────────────────────────────── */
+/* ── 14. 减少动态效果：去掉位移、缩放与循环动画 ───────────────────────── */
 @media (prefers-reduced-motion: reduce) {
+  .bw-hero,
+  :where([role='menu'], [role='listbox']) {
+    animation: none;
+  }
+  body :where(button, [role='button']):active,
+  :where([data-row-key^='session:'], [class*='panelRow']):active {
+    scale: none;
+  }
   :where(*, *::before, *::after) {
     animation-duration: 1ms;
     animation-iteration-count: 1;

@@ -168,10 +168,16 @@
    取值来自 docs/palette.json：标志青 #7ED1CD、深青 #1E5754、亮青 #6AC1BD、
    淡青 #E3EFEF、墨青 #163B39、赭石 #B8502F、深色赭 #D97E55。 */
 :root {
-  --ui-accent:           light-dark(#7ED1CD, #7ED1CD); /* 发送按钮底：标志青做底，上面压墨字 */
+  --ui-accent:           light-dark(#7ED1CD, #6AC1BD); /* 发送按钮底：标志青 / 深色亮青，上面一律压墨字 */
+  --ui-on-accent:        #0f0f0f;                      /* 青面上的墨字与图标（亮青/标志青上对比度 ≥ 8.8:1） */
   --ui-accent-container: light-dark(#E3EFEF, #163B39);
   --ui-accent-fixed:     light-dark(#1E5754, #6AC1BD); /* 角标、状态点、进度头 */
   --ui-link:             light-dark(#B8502F, #D97E55); /* 赭石：链接与信号 */
+}
+/* 确保 DSH 深色模式和本地预览页都能正确翻转 light-dark() */
+html[data-theme='dark'],
+html:has(body[data-ds-dark-theme]) {
+  color-scheme: dark;
 }
 
 /* ───────────── 14. 字阶 [G] ─────────────
