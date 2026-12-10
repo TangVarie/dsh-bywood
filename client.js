@@ -37,40 +37,40 @@ window.__ModuleLoader__.load({
     /** Generated: DSH alias token → BYWOOD palette value for light and dark. */
     const THEME_TOKENS = {
   "--dsw-alias-bg-base": {
-    "light": "#faf9f9",
-    "dark": "#0f0f0f"
+    "light": "#ffffff",
+    "dark": "#181a1d"
   },
   "--dsw-alias-bg-layer-1": {
     "light": "#ffffff",
-    "dark": "#1f1f1f"
+    "dark": "#1f2328"
   },
   "--dsw-alias-bg-layer-2": {
     "light": "#ffffff",
-    "dark": "#1f1f1f"
+    "dark": "#1f2328"
   },
   "--dsw-alias-bg-layer-3": {
     "light": "#ffffff",
-    "dark": "#1f1f1f"
+    "dark": "#1f2328"
   },
   "--dsw-alias-bg-module-platform": {
-    "light": "#f2f0f0",
-    "dark": "#171717"
+    "light": "#f2f4f7",
+    "dark": "#22262c"
   },
   "--dsw-alias-bg-multi-select": {
-    "light": "#f2f0f0",
-    "dark": "#171717"
+    "light": "#f2f4f7",
+    "dark": "#22262c"
   },
   "--dsw-alias-bg-overlay": {
-    "light": "#f2f0f0",
-    "dark": "#171717"
+    "light": "#f2f4f7",
+    "dark": "#22262c"
   },
   "--dsw-alias-card-fill": {
     "light": "#ffffff",
-    "dark": "#1f1f1f"
+    "dark": "#1f2328"
   },
   "--dsw-alias-card-fill-hover": {
-    "light": "#f2f0f0",
-    "dark": "#171717"
+    "light": "#f2f4f7",
+    "dark": "#22262c"
   },
   "--dsw-alias-label-primary": {
     "light": "#000000",
@@ -157,8 +157,8 @@ window.__ModuleLoader__.load({
     "dark": "#163B39"
   },
   "--dsw-alias-interactive-bg-hover-solid": {
-    "light": "#f2f0f0",
-    "dark": "#171717"
+    "light": "#f2f4f7",
+    "dark": "#22262c"
   },
   "--dsw-alias-link": {
     "light": "#B8502F",
@@ -201,8 +201,8 @@ window.__ModuleLoader__.load({
     "dark": "#ad72ff"
   },
   "--dsw-alias-markdown-inline-code": {
-    "light": "#f2f0f0",
-    "dark": "#171717"
+    "light": "#f2f4f7",
+    "dark": "#22262c"
   },
   "--dsw-alias-markdown-code-block": {
     "light": "#141414",
@@ -245,8 +245,8 @@ window.__ModuleLoader__.load({
     "dark": "rgb(230 230 230 / 0.16)"
   },
   "--dsw-specific-sidebar-fill": {
-    "light": "#ffffff",
-    "dark": "#1f1f1f"
+    "light": "#f7f8fa",
+    "dark": "#111315"
   },
   "--dsw-specific-sidebar-nav-item-active": {
     "light": "#E3EFEF",
@@ -258,19 +258,19 @@ window.__ModuleLoader__.load({
   },
   "--dsw-specific-input-major": {
     "light": "#ffffff",
-    "dark": "#1f1f1f"
+    "dark": "#1f2328"
   },
   "--dsw-specific-bubble": {
-    "light": "#f2f0f0",
-    "dark": "#171717"
+    "light": "#ffffff",
+    "dark": "#20242a"
   },
   "--dsw-specific-selector": {
-    "light": "#f2f0f0",
-    "dark": "#171717"
+    "light": "#f2f4f7",
+    "dark": "#22262c"
   },
   "--dsw-specific-tip": {
-    "light": "#f2f0f0",
-    "dark": "#171717"
+    "light": "#f2f4f7",
+    "dark": "#22262c"
   },
   "--dsw-elevation-stroke-color": {
     "light": "transparent",
@@ -284,25 +284,73 @@ window.__ModuleLoader__.load({
     "light": "cubic-bezier(0.2, 0, 0, 1)",
     "dark": "cubic-bezier(0.2, 0, 0, 1)"
   },
+  "--dsw-alias-settings-card-stroke": {
+    "light": "rgb(0 0 0 / 0.08)",
+    "dark": "rgb(255 255 255 / 0.10)"
+  },
+  "--dsw-shadow-lv1": {
+    "light": "0 0 12px 0 rgb(0 0 0 / 0.04)",
+    "dark": "0 0 12px 0 rgb(0 0 0 / 0.30)"
+  },
+  "--dsw-shadow-lv2": {
+    "light": "0 0 20px 0 rgb(0 0 0 / 0.08)",
+    "dark": "0 0 20px 0 rgb(0 0 0 / 0.40)"
+  },
+  "--dsw-shadow-lv3": {
+    "light": "0 0 24px 0 rgb(0 0 0 / 0.12)",
+    "dark": "0 0 24px 0 rgb(0 0 0 / 0.50)"
+  },
+  "--dsw-alias-bg-l2": {
+    "light": "#f2f4f7",
+    "dark": "#22262c"
+  },
+  "--dsw-alias-json-tree-icon": {
+    "light": "#808080",
+    "dark": "#808080"
+  },
+  "--dsw-alias-json-tree-keyword": {
+    "light": "#3186ff",
+    "dark": "#3186ff"
+  },
+  "--dsw-alias-json-tree-number": {
+    "light": "#3186ff",
+    "dark": "#3186ff"
+  },
+  "--dsw-alias-json-tree-property": {
+    "light": "#7372fe",
+    "dark": "#7372fe"
+  },
+  "--dsw-alias-json-tree-punctuation": {
+    "light": "#202124",
+    "dark": "#e6e6e6"
+  },
+  "--dsw-alias-json-tree-string": {
+    "light": "#2a9c00",
+    "dark": "#7ed71e"
+  },
+  "--dsw-alias-onboarding-accent": {
+    "light": "#1E5754",
+    "dark": "#6AC1BD"
+  },
   "--dsw-alias-bg-mask-1": {
     "light": "rgb(18 19 23 / 0.36)",
     "dark": "rgb(0 0 0 / 0.55)"
   },
   "--dsw-linear-gradient-think": {
-    "light": "linear-gradient(180deg, #faf9f9 20.19%, rgb(250 249 249 / 0) 100%)",
-    "dark": "linear-gradient(180deg, #0f0f0f 20.19%, rgb(15 15 15 / 0) 100%)"
+    "light": "linear-gradient(180deg, #ffffff 20.19%, rgb(255 255 255 / 0) 100%)",
+    "dark": "linear-gradient(180deg, #181a1d 20.19%, rgb(24 26 29 / 0) 100%)"
   },
   "--dsw-linear-think-select": {
-    "light": "linear-gradient(180deg, #f2f0f0 20.19%, rgb(242 240 240 / 0) 100%)",
-    "dark": "linear-gradient(180deg, #171717 20.19%, rgb(23 23 23 / 0) 100%)"
+    "light": "linear-gradient(180deg, #f2f4f7 20.19%, rgb(242 244 247 / 0) 100%)",
+    "dark": "linear-gradient(180deg, #22262c 20.19%, rgb(34 38 44 / 0) 100%)"
   },
   "--dsw-alias-bg-skeleton": {
     "light": "rgb(0 0 0 / 0.08)",
     "dark": "rgb(230 230 230 / 0.08)"
   },
   "--dsw-alias-card-tile-fill": {
-    "light": "#f2f0f0",
-    "dark": "#171717"
+    "light": "#f2f4f7",
+    "dark": "#22262c"
   },
   "--dsw-alias-label-on-color": {
     "light": "#ffffff",
@@ -333,8 +381,8 @@ window.__ModuleLoader__.load({
     "dark": "#753403"
   },
   "--dsw-alias-turn-trigger-bg": {
-    "light": "#f2f0f0",
-    "dark": "#171717"
+    "light": "#f2f4f7",
+    "dark": "#22262c"
   },
   "--dsw-alias-turn-trigger-bg-hover": {
     "light": "rgb(0 0 0 / 0.08)",
@@ -346,15 +394,15 @@ window.__ModuleLoader__.load({
   },
   "--dsw-alias-button-elevated-fill": {
     "light": "#ffffff",
-    "dark": "#1f1f1f"
+    "dark": "#1f2328"
   },
   "--dsw-alias-button-floating-fill": {
     "light": "#ffffff",
-    "dark": "#1f1f1f"
+    "dark": "#1f2328"
   },
   "--dsw-alias-button-floating-hover": {
-    "light": "#f2f0f0",
-    "dark": "#171717"
+    "light": "#f2f4f7",
+    "dark": "#22262c"
   },
   "--dsw-alias-button-ghost-active-hover": {
     "light": "rgb(0 0 0 / 0.08)",
@@ -373,8 +421,8 @@ window.__ModuleLoader__.load({
     "dark": "rgb(230 230 230 / 0.08)"
   },
   "--dsw-alias-button-tool-bar-hover": {
-    "light": "#f2f0f0",
-    "dark": "#171717"
+    "light": "#f2f4f7",
+    "dark": "#22262c"
   },
   "--dsw-alias-button-tool-bar-fill-invisible": {
     "light": "rgb(0 0 0 / 0.08)",
@@ -382,19 +430,19 @@ window.__ModuleLoader__.load({
   },
   "--dsw-alias-switch-thumb": {
     "light": "#ffffff",
-    "dark": "#1f1f1f"
+    "dark": "#1f2328"
   },
   "--dsw-menu-surface-fill": {
     "light": "#ffffff",
-    "dark": "#1f1f1f"
+    "dark": "#1f2328"
   },
   "--dsw-alias-menu-group-header-fill": {
     "light": "#ffffff",
-    "dark": "#1f1f1f"
+    "dark": "#1f2328"
   },
   "--dsw-specific-menu": {
     "light": "#ffffff",
-    "dark": "#1f1f1f"
+    "dark": "#1f2328"
   },
   "--dsw-alias-menu-icon": {
     "light": "rgb(0 0 0 / 0.55)",
@@ -402,63 +450,63 @@ window.__ModuleLoader__.load({
   },
   "--dsw-specific-login-input": {
     "light": "#ffffff",
-    "dark": "#1f1f1f"
+    "dark": "#1f2328"
   },
   "--dsw-alias-markdown-code-segment-selected": {
     "light": "#ffffff",
-    "dark": "#1f1f1f"
+    "dark": "#1f2328"
   },
   "--dsw-alias-markdown-code-segment-unselected": {
-    "light": "#f2f0f0",
-    "dark": "#171717"
+    "light": "#f2f4f7",
+    "dark": "#22262c"
   },
   "--dsw-alias-markdown-tag": {
     "light": "rgb(0 0 0 / 0.08)",
     "dark": "rgb(230 230 230 / 0.08)"
   },
   "--dsw-alias-markdown-citation": {
-    "light": "#f2f0f0",
-    "dark": "#171717"
+    "light": "#f2f4f7",
+    "dark": "#22262c"
   },
   "--dsw-alias-bg-document-preview": {
-    "light": "#faf9f9",
-    "dark": "#0f0f0f"
+    "light": "#ffffff",
+    "dark": "#181a1d"
   },
   "--dsw-specific-sidebar-glass-fill": {
-    "light": "#ffffff",
-    "dark": "#1f1f1f"
+    "light": "#f7f8fa",
+    "dark": "#111315"
   },
   "--dsw-specific-sidebar-glass-hover": {
-    "light": "#f2f0f0",
-    "dark": "#171717"
+    "light": "#f2f4f7",
+    "dark": "#22262c"
   },
   "--dsw-specific-sidebar-glass-collapsed-fill": {
-    "light": "#ffffff",
-    "dark": "#1f1f1f"
+    "light": "#f7f8fa",
+    "dark": "#111315"
   },
   "--dsw-specific-sidebar-glass-collapsed-hover": {
-    "light": "#f2f0f0",
-    "dark": "#171717"
+    "light": "#f2f4f7",
+    "dark": "#22262c"
   },
   "--dsw-specific-sidebar-tint": {
-    "light": "#ffffff",
-    "dark": "#1f1f1f"
+    "light": "#f7f8fa",
+    "dark": "#111315"
   },
   "--dsw-specific-sidebar-wash-top": {
-    "light": "#ffffff",
-    "dark": "#1f1f1f"
+    "light": "#f7f8fa",
+    "dark": "#111315"
   },
   "--dsw-specific-sidebar-wash-bottom": {
-    "light": "#ffffff",
-    "dark": "#1f1f1f"
+    "light": "#f7f8fa",
+    "dark": "#111315"
   },
   "--dsw-specific-sidebar-wash-top-clear": {
-    "light": "#ffffff",
-    "dark": "#1f1f1f"
+    "light": "#f7f8fa",
+    "dark": "#111315"
   },
   "--dsw-specific-sidebar-wash-bottom-clear": {
-    "light": "#ffffff",
-    "dark": "#1f1f1f"
+    "light": "#f7f8fa",
+    "dark": "#111315"
   },
   "--dsw-alias-state-success-secondary": {
     "light": "#008052",
@@ -505,12 +553,12 @@ window.__ModuleLoader__.load({
     "dark": "#ff4c45"
   },
   "--dsw-alias-illustration-background": {
-    "light": "#faf9f9",
-    "dark": "#0f0f0f"
+    "light": "#ffffff",
+    "dark": "#181a1d"
   },
   "--dsw-alias-illustration-surface": {
-    "light": "#f2f0f0",
-    "dark": "#171717"
+    "light": "#f2f4f7",
+    "dark": "#22262c"
   },
   "--dsw-alias-illustration-backing": {
     "light": "rgb(0 0 0 / 0.08)",
@@ -521,12 +569,12 @@ window.__ModuleLoader__.load({
     "dark": "rgb(230 230 230 / 0.38)"
   },
   "--dsw-alias-illustration-shadow": {
-    "light": "#f2f0f0",
-    "dark": "#171717"
+    "light": "#f2f4f7",
+    "dark": "#22262c"
   },
   "--dsw-alias-illustration-inset": {
-    "light": "#f2f0f0",
-    "dark": "#171717"
+    "light": "#f2f4f7",
+    "dark": "#22262c"
   },
   "--dsw-alias-label-shimmer": {
     "light": "rgb(0 0 0 / 0.08)",
@@ -557,8 +605,8 @@ window.__ModuleLoader__.load({
     "dark": "rgb(255 255 255 / 0.12)"
   },
   "--dsw-specific-guide-hero": {
-    "light": "#f2f0f0",
-    "dark": "#171717"
+    "light": "#f2f4f7",
+    "dark": "#22262c"
   },
   "--dsw-alias-brand-primary-new-colorprimary-new-color": {
     "light": "#1E5754",
@@ -658,7 +706,7 @@ window.__ModuleLoader__.load({
     const PLUGIN_ID = 'bywood-dsh-theme'
 
     /** Package version, injected by scripts/build.mjs from package.json. */
-    const VERSION = '2.0.2'
+    const VERSION = '2.0.3'
 
     /** Product title the shipped shell hardcodes; BYWOOD's replaces it. */
     const SHIPPED_TITLE = 'DeepSeek Harness'
@@ -799,11 +847,15 @@ window.__ModuleLoader__.load({
  */
 
 :root {
-  /* ───────────── 1. 中性色 [G] ───────────── */
-  --ui-surface-background: light-dark(#fdfcfc, #000000); /* 最底层，窗口留白 */
-  --ui-surface:            light-dark(#faf9f9, #0f0f0f); /* 应用画布 */
-  --ui-surface-bright:     light-dark(#ffffff, #1f1f1f); /* 抬起的面：输入框、侧栏、卡片、菜单 */
-  --ui-surface-dim:        light-dark(#f2f0f0, #171717); /* 陷下的面：选中行、行内代码、内嵌字段 */
+  /* ───────────── 1. 中性色（Antigravity 浅灰壳 + 纯白内嵌画布） ───────────── */
+  --ui-shell:              light-dark(#f7f8fa, #111315); /* 窗口外壳与侧栏：极浅冷微灰 / 沉静墨黑 */
+  --ui-surface-background: light-dark(#f7f8fa, #111315); /* 最底层，窗口留白 */
+  --ui-surface:            light-dark(#ffffff, #181a1d); /* 内嵌对话画布：纯白 / 深灰炭黑 */
+  --ui-surface-bright:     light-dark(#ffffff, #1f2328); /* 抬起的面：输入框、卡片、菜单 */
+  --ui-surface-dim:        light-dark(#f2f4f7, #22262c); /* 陷下的面：行内代码、内嵌字段 */
+  --ui-bubble-surface:     light-dark(#ffffff, #20242a); /* 用户消息气泡：轻盈纯白面配发丝描边 */
+  --ui-hairline-border:    light-dark(rgb(0 0 0 / 0.08), rgb(255 255 255 / 0.10)); /* 气泡与画布发丝描边 */
+  --ui-switch-track:       light-dark(rgb(0 0 0 / 0.16), rgb(255 255 255 / 0.22)); /* 开关关闭态轨道 */
   --ui-on-surface:         light-dark(#000000, #e6e6e6); /* 正文 */
   --ui-on-surface-variant: light-dark(rgb(0 0 0 / 0.55), rgb(255 255 255 / 0.55)); /* 次级文字，用透明度不用灰色十六进制 */
   --ui-on-surface-low:     light-dark(rgb(0 0 0 / 0.08), rgb(255 255 255 / 0.12)); /* 分隔线 */
@@ -867,10 +919,20 @@ window.__ModuleLoader__.load({
   --ui-state-dragged: light-dark(rgb(0 0 0 / 0.16), rgb(230 230 230 / 0.16));
   --ui-state-disabled: light-dark(rgb(0 0 0 / 0.12), rgb(230 230 230 / 0.12));
 
-  /* ───────────── 7. 阴影 [G]：零偏移、大模糊、极低透明度；浮起的面不加描边 ───────────── */
+  /* ───────────── 7. 阴影与输入框：零偏移、大模糊、极低透明度；浮起的面不加描边 ───────────── */
   --ui-elevation-1: 0 0 20px 0 light-dark(rgb(0 0 0 / 0.04), rgb(0 0 0 / 0.28));
   --ui-elevation-2: 0 0 20px 0 light-dark(rgb(0 0 0 / 0.11), rgb(0 0 0 / 0.40));
-  --ui-elevation-composer: 0 2px 8px -2px light-dark(rgb(68 71 70 / 0.16), rgb(196 199 197 / 0.16));
+  /* 输入框：单层中性发丝描边 + 极淡中性投影（不带色相、不用渐变、不叠外框） */
+  --ui-elevation-composer:
+    0 0 0 1px light-dark(rgb(0 0 0 / 0.08), rgb(255 255 255 / 0.10)),
+    0 2px 10px -4px light-dark(rgb(0 0 0 / 0.12), rgb(0 0 0 / 0.45));
+  --ui-elevation-composer-focus:
+    0 0 0 1px light-dark(rgb(0 0 0 / 0.16), rgb(255 255 255 / 0.18)),
+    0 4px 16px -6px light-dark(rgb(0 0 0 / 0.16), rgb(0 0 0 / 0.55));
+  /* 用户消息气泡：无填充，靠这层投影在白画布上浮起来（Antigravity 的做法） */
+  --ui-elevation-bubble:
+    0 1px 2px 0 light-dark(rgb(0 0 0 / 0.07), rgb(0 0 0 / 0.45)),
+    0 6px 16px -6px light-dark(rgb(0 0 0 / 0.10), rgb(0 0 0 / 0.40));
 
   /* ───────────── 8. 圆角 [G] ───────────── */
   --ui-radius-xs: 4px;
@@ -962,8 +1024,11 @@ window.__ModuleLoader__.load({
   --ui-accent-fixed:     light-dark(#1E5754, #6AC1BD); /* 角标、状态点、进度头 */
   --ui-link:             light-dark(#B8502F, #D97E55); /* 赭石：链接与信号 */
 }
-/* 确保 DSH 深色模式和本地预览页都能正确翻转 light-dark() */
+/* 确保 DSH 深色模式和本地预览页都能正确翻转 light-dark()。
+   DSH 在 <html> 上写 data-ds-theme-source（light / dark / system），
+   在 <body> 上写 data-ds-dark-theme；预览页用 data-theme。 */
 html[data-theme='dark'],
+html[data-ds-theme-source='dark'],
 html:has(body[data-ds-dark-theme]) {
   color-scheme: dark;
 }
@@ -1018,6 +1083,93 @@ html:has(body[data-ds-dark-theme]) {
 :lang(zh) .t-title-s,    :lang(ja) .t-title-s,    :lang(ko) .t-title-s,
 :lang(zh) .t-label-s,    :lang(ja) .t-label-s,    :lang(ko) .t-label-s    { line-height: 21px; }
 
+/* ───────────── 15. 兼容回退：不支持 light-dark() 的浏览器 ─────────────
+   桌面端（Electron 44 / Chromium 144，macOS 与 Windows 同一构建）原生支持
+   light-dark()；这里只为网页版落在老版本 Safari / Firefox 时兜底：那种环境下
+   上面所有 light-dark() 变量会整体失效，面会变成透明。直接给浅色值，深色跟随
+   DSH 写在 <body> 上的 data-ds-dark-theme。 */
+@supports not (color: light-dark(#000000, #ffffff)) {
+  :root {
+    --ui-shell: #f7f8fa;
+    --ui-surface-background: #f7f8fa;
+    --ui-surface: #ffffff;
+    --ui-surface-bright: #ffffff;
+    --ui-surface-dim: #f2f4f7;
+    --ui-bubble-surface: #ffffff;
+    --ui-hairline-border: rgb(0 0 0 / 0.08);
+    --ui-switch-track: rgb(0 0 0 / 0.16);
+    --ui-on-surface: #000000;
+    --ui-on-surface-variant: rgb(0 0 0 / 0.55);
+    --ui-on-surface-low: rgb(0 0 0 / 0.08);
+    --ui-on-surface-disabled: rgb(0 0 0 / 0.38);
+    --ui-overlay-container: rgb(255 255 255 / 0.5);
+    --ui-inverse-surface: #303030;
+    --ui-inverse-on-surface: #f2f2f2;
+    --ui-scrim: rgb(18 19 23 / 0.36);
+    --ui-accent: #7ED1CD;
+    --ui-on-accent: #0f0f0f;
+    --ui-accent-container: #E3EFEF;
+    --ui-accent-fixed: #1E5754;
+    --ui-link: #B8502F;
+    --ui-focus-ring: #000000;
+    --ui-code-surface: #141414;
+    --ui-code-green: #2a9c00;
+    --ui-code-citron: #a09d25;
+    --ui-state-hover: rgb(0 0 0 / 0.08);
+    --ui-state-focus: rgb(0 0 0 / 0.08);
+    --ui-state-pressed: rgb(0 0 0 / 0.12);
+    --ui-state-dragged: rgb(0 0 0 / 0.16);
+    --ui-state-disabled: rgb(0 0 0 / 0.12);
+    --ui-elevation-1: 0 0 20px 0 rgb(0 0 0 / 0.04);
+    --ui-elevation-2: 0 0 20px 0 rgb(0 0 0 / 0.11);
+    --ui-elevation-composer: 0 0 0 1px rgb(0 0 0 / 0.08), 0 2px 10px -4px rgb(0 0 0 / 0.12);
+    --ui-elevation-composer-focus: 0 0 0 1px rgb(0 0 0 / 0.16), 0 4px 16px -6px rgb(0 0 0 / 0.16);
+    --ui-elevation-bubble: 0 1px 2px 0 rgb(0 0 0 / 0.07), 0 6px 16px -6px rgb(0 0 0 / 0.10);
+    --ui-spectrum: linear-gradient(90deg, #3c90ff 0%, #ad72ff 10%, #f96bd6 20%, #ff5a59 30%, #ff9238 40%, #ffcf03 50%, #88de42 60%, #60d673 70%, #00bdd2 80%, #4fa0ff 90%, #3c90ff 100%);
+    --wb-border: rgb(0 0 0 / 0.075);
+    --wb-hover: rgb(0 0 0 / 0.08);
+  }
+  body[data-ds-dark-theme] {
+    --ui-shell: #111315;
+    --ui-surface-background: #111315;
+    --ui-surface: #181a1d;
+    --ui-surface-bright: #1f2328;
+    --ui-surface-dim: #22262c;
+    --ui-bubble-surface: #20242a;
+    --ui-hairline-border: rgb(255 255 255 / 0.10);
+    --ui-switch-track: rgb(255 255 255 / 0.22);
+    --ui-on-surface: #e6e6e6;
+    --ui-on-surface-variant: rgb(255 255 255 / 0.55);
+    --ui-on-surface-low: rgb(255 255 255 / 0.12);
+    --ui-on-surface-disabled: rgb(230 230 230 / 0.38);
+    --ui-overlay-container: rgb(255 255 255 / 0.08);
+    --ui-inverse-surface: #e3e3e3;
+    --ui-inverse-on-surface: #303030;
+    --ui-scrim: rgb(0 0 0 / 0.55);
+    --ui-accent: #6AC1BD;
+    --ui-accent-container: #163B39;
+    --ui-accent-fixed: #6AC1BD;
+    --ui-link: #D97E55;
+    --ui-focus-ring: #ffffff;
+    --ui-code-surface: #171717;
+    --ui-code-green: #7ed71e;
+    --ui-code-citron: #e8fd00;
+    --ui-state-hover: rgb(230 230 230 / 0.08);
+    --ui-state-focus: rgb(230 230 230 / 0.08);
+    --ui-state-pressed: rgb(230 230 230 / 0.12);
+    --ui-state-dragged: rgb(230 230 230 / 0.16);
+    --ui-state-disabled: rgb(230 230 230 / 0.12);
+    --ui-elevation-1: 0 0 20px 0 rgb(0 0 0 / 0.28);
+    --ui-elevation-2: 0 0 20px 0 rgb(0 0 0 / 0.40);
+    --ui-elevation-composer: 0 0 0 1px rgb(255 255 255 / 0.10), 0 2px 10px -4px rgb(0 0 0 / 0.45);
+    --ui-elevation-composer-focus: 0 0 0 1px rgb(255 255 255 / 0.18), 0 4px 16px -6px rgb(0 0 0 / 0.55);
+    --ui-elevation-bubble: 0 1px 2px 0 rgb(0 0 0 / 0.45), 0 6px 16px -6px rgb(0 0 0 / 0.40);
+    --ui-spectrum: linear-gradient(90deg, #336ef3 0%, #9254ea 9%, #f63bb3 18%, #ed3733 27%, #ff6b2b 38%, #fec700 47%, #ffdb0f 56%, #57c200 65%, #00af57 74%, #009aaa 83%, #3279f9 92%, #336ef3 100%);
+    --wb-border: rgb(255 255 255 / 0.05);
+    --wb-hover: rgb(255 255 255 / 0.10);
+  }
+}
+
 /*
  * components.css — 芭梧 × Gemini/Antigravity 风格的组件层。
  *
@@ -1038,14 +1190,14 @@ html:root {
   --dsh-font-family-code-default: var(--ui-font-code);
 }
 
-/* ── 1b. 正文字号：对话区与输入框最小 17px ───────────────────────────────
+/* ── 1b. 正文字号：对话区与输入框 15px 起步 ─────────────────────────────
    DSH 把 --dsh-content-font-size 作为内联样式写在 body 上（默认 14），样式表
    改不了 body 本身，但可以在下层重新声明。这里先在 body 上读出用户值，再在
-   对话区与输入框上把它抬到 max(17px, 用户值)：用户调得更大仍然生效，调小则
-   被抬到 17。工作区域（工具卡、文件卡、终端、队列）保持用户原值，不跟着放大。 */
+   对话区与输入框上把它抬到 max(15px, 用户值)：用户调得更大仍然生效，调小则
+   被抬到 15。工作区域（工具卡、文件卡、终端、队列）保持用户原值，不跟着放大。 */
 html:root body {
   --bw-user-size: var(--dsh-content-font-size, 14px);
-  --bw-content-size: max(17px, var(--bw-user-size));
+  --bw-content-size: max(15px, var(--bw-user-size));
   --bw-content-delta: calc(var(--bw-content-size) - 14px);
 }
 html body [data-conversation-content],
@@ -1066,67 +1218,120 @@ body * {
   --dsw-elevation-soft: var(--ui-elevation-composer);
 }
 
-/* ── 3. 画布与侧栏：侧栏用抬起的面压在画布上，不画分隔线 ─────────────── */
+/* ── 3. 外壳与内嵌画布：浅灰外壳无分隔线 + 纯白圆角发丝描边内嵌画布 ────── */
 body {
-  background-color: var(--ui-surface);
+  background-color: var(--ui-shell);
 }
 [class*='sidebarCol'] {
   border-right: none;
 }
-
-/* ── 4. 侧栏：导航行胶囊 36 / 项目树行 28 ─────────────────────────────── */
-[class*='panelRow'] {
-  min-height: var(--ui-menu-row);
-  border-radius: var(--ui-radius-full);
+/* 中间列四边内缩 8px，让画布像一张浮在浅灰外壳上的卡片 */
+[class*='centerCol'] {
+  margin: var(--ui-space-s);
+  border: var(--dsh-hairline-width, 1px) solid var(--ui-hairline-border);
+  border-radius: var(--ui-radius-lg);
   corner-shape: round;
+}
+/* 正文栏收窄到约一半列宽（DSH 内置的用户覆盖变量），长行更耐读、两侧留白更足 */
+[data-conversation-scroll] {
+  --dsh-chat-user-width: clamp(560px, 52vw, 720px);
+}
+
+/* ── 4. 侧栏极简降噪：轻盈导航行 + 淡灰分组标 + 安静的新建按钮 ────────── */
+[data-slot='sidebar.session.action'] button {
+  height: 32px;
+  background: var(--ui-surface-dim);
+  border: 0;
+  border-radius: var(--wb-radius-lg);
+  color: var(--ui-on-surface);
+}
+@media (hover: hover) {
+  [data-slot='sidebar.session.action'] button:hover {
+    background: var(--ui-state-hover);
+  }
+}
+[class*='panelRow'] {
+  min-height: 30px;
+  border-radius: var(--wb-radius-lg);
   font-size: 13px;
   line-height: 17px;
   font-variation-settings: "wght" 400, "wdth" 92, "ROND" 0;
-  transition: background-color var(--ui-dur-short-3) var(--ui-ease-standard);
+  color: var(--ui-on-surface-variant);
+  transition: background-color var(--ui-dur-short-3) var(--ui-ease-standard),
+    color var(--ui-dur-short-3) var(--ui-ease-standard);
+}
+@media (hover: hover) {
+  [class*='panelRow']:hover {
+    color: var(--ui-on-surface);
+  }
+}
+[class*='panelRow'][aria-current='true'],
+[class*='panelRow'][aria-selected='true'] {
+  color: var(--ui-on-surface);
 }
 [class*='sectionLabel'] {
   font-size: 13px;
   line-height: 20px;
   font-variation-settings: "wght" 370, "wdth" 92, "ROND" 0;
-  color: var(--ui-on-surface-variant);
+  color: var(--ui-on-surface-disabled);
 }
 [data-row-key^='session:'] {
   min-height: var(--wb-control-sm);
-  border-radius: var(--wb-radius-md);
+  border-radius: var(--wb-radius-lg);
   font-size: 13px;
   line-height: 17px;
   font-variation-settings: "wght" 400, "wdth" 92, "ROND" 0;
-  transition: background-color var(--ui-dur-short-3) var(--ui-ease-standard);
+  color: var(--ui-on-surface-variant);
+  transition: background-color var(--ui-dur-short-3) var(--ui-ease-standard),
+    color var(--ui-dur-short-3) var(--ui-ease-standard);
+}
+@media (hover: hover) {
+  [data-row-key^='session:']:hover {
+    color: var(--ui-on-surface);
+  }
+}
+[data-row-key^='session:'][aria-selected='true'] {
+  color: var(--ui-on-surface);
 }
 [class*='timestamp'] {
   font-size: 13px;
   line-height: 17px;
   font-variation-settings: "wght" 400, "wdth" 92, "ROND" 0;
-  color: var(--ui-on-surface-variant);
+  color: var(--ui-on-surface-disabled);
 }
 
-/* ── 5. 输入框：圆角 32、无边框、输入框专用阴影；发送按钮用重点色做底 ──
-   DSH 的输入框读 --dsw-radius-panel（28）与 --dsw-elevation-soft；
+/* ── 5. 输入框：纯白面 + 中性发丝描边 + 极淡中性投影；发送按钮用标志青 ──
+   DSH 的输入框读 --dsw-radius-panel 与 --dsw-elevation-soft；
    发送按钮读 --dsw-alias-button-info-fill / --dsw-alias-label-on-color，
-   这两个变量别处也在用，所以只在输入框根节点上重新声明。 */
+   这两个变量别处也在用，所以只在输入框根节点上重新声明。
+   不加任何色相渐变：输入框是全界面唯一的浮起面，保持干净中性。 */
 [data-composer-card] {
   --dsw-radius-panel: var(--ui-radius-xl-inc);
   --dsw-alias-button-info-fill: var(--ui-accent);
   --dsw-alias-label-on-color: var(--ui-on-accent);
-  min-height: var(--ui-composer-min-height);
+  background: var(--ui-surface-bright);
+  min-height: 56px;
+  transition: box-shadow var(--ui-dur-short-4) var(--ui-ease-standard);
+}
+[data-composer-card]:focus-within {
+  --dsw-elevation-soft: var(--ui-elevation-composer-focus);
 }
 [data-composer-placeholder],
 [data-composer-input]::placeholder {
   color: var(--ui-on-surface-variant);
 }
 
-/* ── 6. 用户消息：靠右、陷下的面、圆角 24、靠头像一侧的角 4 ──────────── */
+/* ── 6. 用户消息气泡：纯白面 + 1px 发丝描边 + 20px 圆角（尾角 4px），
+      另起一条规则叠分层投影，让气泡在白画布上有重心（无填充但浮起）────── */
 [data-message-bubble] {
-  background: var(--ui-surface-dim);
-  border: 0;
-  border-radius: var(--ui-radius-lg-max) var(--ui-radius-lg-max) var(--ui-radius-xs) var(--ui-radius-lg-max);
+  background: var(--ui-bubble-surface);
+  border: var(--dsh-hairline-width, 1px) solid var(--ui-hairline-border);
+  border-radius: var(--ui-radius-lg-inc) var(--ui-radius-lg-inc) var(--ui-radius-xs) var(--ui-radius-lg-inc);
   padding: var(--ui-space-m) var(--ui-space-l);
   color: var(--ui-on-surface);
+}
+[data-message-bubble] {
+  box-shadow: var(--ui-elevation-bubble);
 }
 
 /* ── 7. 回答正文：不加气泡不加卡片，直接排在画布上 ─────────────────────
@@ -1135,19 +1340,19 @@ body {
    直接覆盖那几个变量，并给正文的选择器加一层 html body 提高优先级。
    字号沿用 DSH 的 --dsh-content-font-delta：用户调字号时标题跟着走。 */
 html:root body {
-  --dsw-font-markdown-h1: 400 calc(28px + var(--bw-content-delta, 0px)) / calc(36px + var(--bw-content-delta, 0px)) var(--ui-font-text);
-  --dsw-font-markdown-h2: 400 calc(24px + var(--bw-content-delta, 0px)) / calc(28px + var(--bw-content-delta, 0px)) var(--ui-font-text);
-  --dsw-font-markdown-h3: 500 calc(20px + var(--bw-content-delta, 0px)) / calc(24px + var(--bw-content-delta, 0px)) var(--ui-font-text);
-  --dsw-font-markdown-h4: 500 calc(17px + var(--bw-content-delta, 0px)) / calc(24px + var(--bw-content-delta, 0px)) var(--ui-font-text);
-  --dsw-font-markdown-base-strong: 500 calc(17px + var(--bw-content-delta, 0px)) / calc(24px + var(--bw-content-delta, 0px)) var(--ui-font-text);
+  --dsw-font-markdown-h1: 400 calc(24px + var(--bw-content-delta, 0px)) / calc(32px + var(--bw-content-delta, 0px)) var(--ui-font-text);
+  --dsw-font-markdown-h2: 400 calc(20px + var(--bw-content-delta, 0px)) / calc(28px + var(--bw-content-delta, 0px)) var(--ui-font-text);
+  --dsw-font-markdown-h3: 500 calc(17px + var(--bw-content-delta, 0px)) / calc(24px + var(--bw-content-delta, 0px)) var(--ui-font-text);
+  --dsw-font-markdown-h4: 500 calc(15px + var(--bw-content-delta, 0px)) / calc(22px + var(--bw-content-delta, 0px)) var(--ui-font-text);
+  --dsw-font-markdown-base-strong: 500 calc(15px + var(--bw-content-delta, 0px)) / calc(22px + var(--bw-content-delta, 0px)) var(--ui-font-text);
 }
 /* 中日韩行高（tokens.css §14）：标题与正文行距单独加高，避免汉字贴行 */
 html:root:where(:lang(zh), :lang(ja), :lang(ko)) body {
-  --dsw-font-markdown-h1: 400 calc(28px + var(--bw-content-delta, 0px)) / calc(38px + var(--bw-content-delta, 0px)) var(--ui-font-text);
-  --dsw-font-markdown-h2: 400 calc(24px + var(--bw-content-delta, 0px)) / calc(34px + var(--bw-content-delta, 0px)) var(--ui-font-text);
-  --dsw-font-markdown-h3: 500 calc(20px + var(--bw-content-delta, 0px)) / calc(29px + var(--bw-content-delta, 0px)) var(--ui-font-text);
-  --dsw-font-markdown-h4: 500 calc(17px + var(--bw-content-delta, 0px)) / calc(26px + var(--bw-content-delta, 0px)) var(--ui-font-text);
-  --dsw-font-markdown-base-strong: 500 calc(17px + var(--bw-content-delta, 0px)) / calc(26px + var(--bw-content-delta, 0px)) var(--ui-font-text);
+  --dsw-font-markdown-h1: 400 calc(24px + var(--bw-content-delta, 0px)) / calc(34px + var(--bw-content-delta, 0px)) var(--ui-font-text);
+  --dsw-font-markdown-h2: 400 calc(20px + var(--bw-content-delta, 0px)) / calc(29px + var(--bw-content-delta, 0px)) var(--ui-font-text);
+  --dsw-font-markdown-h3: 500 calc(17px + var(--bw-content-delta, 0px)) / calc(26px + var(--bw-content-delta, 0px)) var(--ui-font-text);
+  --dsw-font-markdown-h4: 500 calc(15px + var(--bw-content-delta, 0px)) / calc(24px + var(--bw-content-delta, 0px)) var(--ui-font-text);
+  --dsw-font-markdown-base-strong: 500 calc(15px + var(--bw-content-delta, 0px)) / calc(24px + var(--bw-content-delta, 0px)) var(--ui-font-text);
 }
 html body [data-conversation-content] {
   color: var(--ui-on-surface);
@@ -1165,7 +1370,7 @@ html body [data-conversation-content] p:last-child {
 
 /* 7.1 标题：字号越大字重越轻（字重与字宽由上面的变量给定，这里只补可变轴） */
 html body [data-conversation-content] :where(h1, h2, h3, h4, h5, h6) {
-  margin: var(--ui-space-xxl) 0 var(--ui-space-l);
+  margin: var(--ui-space-xl) 0 var(--ui-space-m);
   letter-spacing: 0;
   text-wrap: balance;
   color: var(--ui-on-surface);
@@ -1188,7 +1393,7 @@ html body [data-conversation-content] :where(strong, b):not(:where(h1, h2, h3, h
   font-synthesis-weight: none;
 }
 
-/* 7.3 无序列表：9px 空心圆环（线宽 1.3），文字缩进 36，项间距 12。
+/* 7.3 无序列表：7px 空心圆环（线宽 1），文字缩进 26，项间距 10。
    只作用于回答正文里的列表：工具调用卡、文件改动卡、终端、右侧面板里的
    ul/li 是工作区域，按 Antigravity 的密度排，不套圆环。 */
 html body [data-conversation-content] :where(ul, ol):not(:where([data-changed-files], [data-chat-call-id], [data-terminal], [data-dockkit-pane], [data-turn-process], [data-step-process], [data-queue-dock], [data-composer-card], [data-composer-seat], [data-input-dock]) *) {
@@ -1198,8 +1403,8 @@ html body [data-conversation-content] :where(ul, ol):not(:where([data-changed-fi
 }
 html body [data-conversation-content] ul:not(:where([data-changed-files], [data-chat-call-id], [data-terminal], [data-dockkit-pane], [data-turn-process], [data-step-process], [data-queue-dock], [data-composer-card], [data-composer-seat], [data-input-dock]) *) > li {
   position: relative;
-  margin-bottom: var(--ui-space-m);
-  padding-left: 36px;
+  margin-bottom: var(--ui-space-s);
+  padding-left: 26px;
 }
 html body [data-conversation-content] ul:not(:where([data-changed-files], [data-chat-call-id], [data-terminal], [data-dockkit-pane], [data-turn-process], [data-step-process], [data-queue-dock], [data-composer-card], [data-composer-seat], [data-input-dock]) *) > li::before {
   content: '';
@@ -1207,9 +1412,9 @@ html body [data-conversation-content] ul:not(:where([data-changed-files], [data-
   left: 0;
   top: 0.5em;
   box-sizing: border-box;
-  width: 9px;
-  height: 9px;
-  border: 1.3px solid var(--ui-on-surface-variant);
+  width: 7px;
+  height: 7px;
+  border: 1px solid var(--ui-on-surface-variant);
   border-radius: 50%;
   corner-shape: round;
 }
@@ -1280,15 +1485,15 @@ html body [data-conversation-content] tbody tr:last-child :where(th, td)::after 
   display: none;
 }
 
-/* 7.6 行内代码：代码字体 15px，圆角 12，内边距 4 / 6，陷下的面做底 */
+/* 7.6 行内代码：代码字体 14px，圆角 8，内边距 2 / 6，陷下的面做底（收轻存在感） */
 html body [data-conversation-content] :not(pre) > code {
-  padding: 4px 6px;
+  padding: 2px 6px;
   border: 0;
-  border-radius: var(--ui-radius-md);
+  border-radius: var(--ui-radius-sm);
   background: var(--ui-surface-dim);
   color: var(--ui-on-surface-variant);
   font-family: var(--ui-font-code);
-  font-size: 15px;
+  font-size: 13px;
   line-height: 20px;
 }
 
@@ -1369,19 +1574,50 @@ html body [data-conversation-content] hr {
   background: var(--ui-on-surface-low);
 }
 
-/* ── 8. 工具调用列表：1px 细线外框、圆角 8、无阴影 ───────────────────── */
-[data-chat-call-id] {
-  border: 1px solid var(--wb-border);
-  border-radius: var(--wb-radius-lg);
+/* ── 8. 工具调用与文件变更卡片：纯白轻盈面 + 1px 发丝描边 + 12px 圆角 ──
+   用 html body 提高优先级，避免和 DSH 自己的 .callRow 规则打平后随注入顺序漂移 */
+html body [data-chat-call-id],
+html body [data-changed-files] {
+  border: var(--dsh-hairline-width, 1px) solid var(--ui-hairline-border);
+  border-radius: var(--wb-radius-xl);
   background: var(--ui-surface-bright);
   box-shadow: none;
 }
-[data-chat-call-id] [class*='toolName'],
-[data-chat-call-id] [class*='callHeader'] {
+/* 文件变更卡的填充头：把卡片填充降回陷下面，否则头部和卡身同色、结构消失 */
+html body [data-changed-files] {
+  --dsw-alias-card-fill: var(--ui-surface-dim);
+  --dsw-alias-card-fill-hover: var(--ui-state-hover);
+}
+html body [data-changed-files] :where([class*='tile']) {
+  border-radius: var(--ui-radius-sm);
+}
+html body [data-changed-files] :where([class*='stat'], [class*='row']) {
+  font-size: 12px;
+}
+html body [data-chat-call-id] [class*='toolName'],
+html body [data-chat-call-id] [class*='callHeader'] {
   font-size: 13px;
   line-height: 17px;
   font-variation-settings: "wght" 400, "wdth" 92, "ROND" 0;
   color: var(--ui-on-surface-variant);
+}
+/* 工具卡状态变化（运行中 → 完成 / 出错）用 150ms 过渡而不是硬切 */
+html body [data-chat-call-id] {
+  transition: border-color var(--ui-dur-short-3) var(--ui-ease-standard);
+}
+html body [data-chat-call-id] :where([class*='leading'], [class*='status']) {
+  transition: color var(--ui-dur-short-3) var(--ui-ease-standard),
+    background-color var(--ui-dur-short-3) var(--ui-ease-standard);
+}
+
+/* 8b. 深色代码表面上的文字：工具卡的 IN/OUT、终端、代码块等用
+   --dsw-alias-markdown-code-block（深色）做底，但文字仍读 label-*（黑），
+   在这类容器上把文字 token 重新声明为代码色，修复黑底黑字 */
+html body :where([data-terminal], [class*='ioCard'], [class*='ToolDetails'], [class*='terminalBody'], [class*='TerminalBlock'], [class*='CodeBlock']) {
+  --dsw-alias-label-primary: var(--ui-code-text);
+  --dsw-alias-label-secondary: var(--ui-code-grey);
+  --dsw-alias-label-tertiary: var(--ui-code-grey);
+  --dsw-alias-label-caption: var(--ui-code-grey);
 }
 
 /* ── 9. 工作区域：文件树、页签、终端用 Antigravity 的密度 ─────────────── */
@@ -1404,28 +1640,31 @@ html body [data-conversation-content] hr {
   font-family: var(--ui-font-code);
 }
 
-/* ── 10. 菜单与弹窗：弹窗圆角 28、无阴影无边框；菜单行 36、13px ─────── */
-:where([role='dialog'], [role='alertdialog']) {
-  border: 0;
+/* ── 10. 菜单、弹窗、提示与开关 ─────────────────────────────────────────
+   用 html body 提高优先级：原来包在 :where() 里特异性为 0，会被 DSH 的模块类
+   全部盖掉（菜单行、提示气泡、设置面板的阴影都改不动）。 */
+html body :where([role='dialog'][aria-modal='true'], [role='alertdialog']) {
   border-radius: var(--ui-radius-xl);
   box-shadow: none;
+  animation: bw-dialog-enter var(--ui-dur-short-4) var(--ui-ease-decelerate) both;
 }
-:where([role='menu'], [role='listbox']) {
+html body :where([role='menu'], [role='listbox']) {
+  border-radius: var(--ui-radius-md);
   animation: bw-menu-enter var(--ui-dur-short-4) var(--ui-ease-decelerate) both;
 }
-:where([role='menuitem'], [role='option']) {
-  min-height: var(--ui-menu-row);
-  border-radius: var(--ui-radius-full);
-  corner-shape: round;
+html body :where([role='menuitem'], [role='option']) {
+  border-radius: var(--ui-radius-sm);
   font-size: 13px;
-  line-height: 17px;
-  font-variation-settings: "wght" 400, "wdth" 92, "ROND" 0;
   transition: background-color var(--ui-dur-short-3) var(--ui-ease-standard);
 }
-:where([role='tooltip']) {
+html body [role='tooltip'] {
   border-radius: var(--ui-radius-xs);
   font-size: 13px;
   line-height: 20px;
+}
+/* 开关关闭态的轨道：原来的 0.08 在白底上几乎看不见 */
+html body [role='switch'] {
+  background: var(--ui-switch-track);
 }
 @keyframes bw-menu-enter {
   from {
@@ -1438,15 +1677,33 @@ html body [data-conversation-content] hr {
   }
 }
 
-/* ── 11. 按钮、手感与选中态：胶囊按钮 + 独立 scale 按压反馈 + 芭梧青选区 ──
-   使用独立的 CSS scale 属性而不是 transform，避免覆盖组件自带的定位/位移；
-   按下 100ms 轻缩，松手按 --ui-ease-standard 回弹，兼顾干脆的实体手感与零布局抖动。 */
+/* ── 11. 手感与选中态：独立 scale 按压反馈 + 芭梧青选区 ──────────────────
+   不再给所有 button 强行加胶囊圆角：DSH 里很多大块面（插件卡片内容、列表行、
+   面板触发器）本身就是 <button>，全局胶囊会把它们变成椭圆。圆角一律交给 DSH
+   自己的 --dsw-radius-* 刻度（4/8/12/16/20/28，与规范一致）。
+   按压反馈用独立 CSS scale 属性，不覆盖组件自带的 transform，也不触发布局重排。 */
 :where(button, [role='button']) {
-  border-radius: var(--ui-radius-full);
-  corner-shape: round;
   transition: background-color var(--ui-dur-short-3) var(--ui-ease-standard),
     color var(--ui-dur-short-3) var(--ui-ease-standard),
     scale var(--ui-dur-short-2) var(--ui-ease-standard);
+}
+/* 输入类控件聚焦：统一用外轮廓环，去掉各组件自带的内描边/外发光，避免叠两层 */
+html body :where(input, select, textarea):focus-visible {
+  box-shadow: none;
+}
+/* 设置弹窗内的控件族统一：小标签 12px / 4px 圆角，图标框 12px 圆角 */
+html body [data-shortcut-modal='settings'] :where([class*='Tag'], [class*='Badge'], [class*='Identity']) {
+  border-radius: var(--ui-radius-xs);
+  font-size: 12px;
+  line-height: 18px;
+}
+html body :where([class*='cardIcon'], [class*='rowIcon']) {
+  border-radius: var(--ui-radius-md);
+}
+/* 超过 540 的标题字重统一降到 500（字号越大字重越轻） */
+html body :where([class*='wizardTitle'], [class*='subjectName'], [class*='wizardBack'], [class*='approvalTitle'], [class*='presetSettingsTitle']) {
+  font-weight: 500;
+  font-variation-settings: "wght" 470, "wdth" 94, "ROND" 20;
 }
 body :where(button, [role='button']):not(:disabled):not([aria-disabled='true']):active {
   scale: 0.97;
@@ -1474,9 +1731,32 @@ body :where(button, [role='button']):not(:disabled):not([aria-disabled='true']):
   color: var(--ui-on-accent);
 }
 
-/* 底部统计条、计数行与时间戳：等宽数字，跳数和列表对齐不晃动 */
+/* ── 9b. 会话头与页签：压缩高度、页签变轻 ─────────────────────────────── */
+header[data-window-drag] {
+  min-height: 64px;
+  padding: 6px 20px 0 16px;
+}
+[data-conversation-tabs] {
+  gap: 20px;
+}
+[data-conversation-tabs] [role='tab'] {
+  font-size: 13px;
+  font-weight: 400;
+  font-variation-settings: "wght" 400, "wdth" 92, "ROND" 0;
+  color: var(--ui-on-surface-variant);
+}
+[data-conversation-tabs] [role='tab'][aria-selected='true'] {
+  font-weight: 500;
+  font-variation-settings: "wght" 470, "wdth" 92, "ROND" 0;
+  color: var(--ui-on-surface);
+}
+
+/* ── 9c. 底部统计条：等宽数字 + 压淡，弱化信息条的视觉重量 ───────────── */
 :where([data-composer-stat], [class*='statCounts'], [class*='counts'], [class*='timeStart'], [class*='timeEnd'], [class*='hoverTime']) {
   font-variant-numeric: tabular-nums;
+}
+[data-composer-stat] {
+  color: var(--ui-on-surface-disabled);
 }
 
 /* 历史消息底部操作栏：把原版 80ms ease 的生硬闪现改成 150ms 标准曲线柔和浮现 */
@@ -1486,10 +1766,11 @@ body :where(button, [role='button']):not(:disabled):not([aria-disabled='true']):
   }
 }
 
-/* 回到底部悬浮按钮：正圆胶囊 + 柔和悬停过渡 */
+/* 回到底部悬浮按钮：正圆胶囊 + 柔和悬停过渡；每次离开对话尾部时重新挂载，播放一次浮起入场 */
 [class*='toBottom'] {
   border-radius: var(--ui-radius-full);
   corner-shape: round;
+  animation: bw-rise-enter var(--ui-dur-short-4) var(--ui-ease-decelerate) both;
   transition: background-color var(--ui-dur-short-3) var(--ui-ease-standard),
     scale var(--ui-dur-short-2) var(--ui-ease-standard);
 }
@@ -1590,7 +1871,23 @@ body :where(button, [role='button']):not(:disabled):not([aria-disabled='true']):
   flex-direction: column;
   align-items: center;
   gap: var(--ui-space-s);
-  animation: bw-hero-enter var(--ui-dur-medium-4) var(--ui-ease-decelerate) both;
+}
+/* 封面三段错峰入场：标识 → 主标 → 时段问候，依次错开 0 / 100 / 200ms，
+   各 500ms 上浮 20px 淡入。重新进入封面时由 installHeroMotion 加 .bw-hero-restart
+   先关掉动画再放开，从而重播。 */
+.bw-hero-lockup,
+.bw-hero-slogan,
+.bw-hero-meta {
+  animation: bw-hero-enter var(--ui-dur-long-2) var(--ui-ease-decelerate) both;
+}
+.bw-hero-slogan {
+  animation-delay: 100ms;
+}
+.bw-hero-meta {
+  animation-delay: 200ms;
+}
+.bw-hero.bw-hero-restart > * {
+  animation: none;
 }
 .bw-hero-lockup {
   display: inline-flex;
@@ -1626,18 +1923,44 @@ body :where(button, [role='button']):not(:disabled):not([aria-disabled='true']):
 @keyframes bw-hero-enter {
   from {
     opacity: 0;
-    translate: 0 12px;
+    translate: 0 20px;
   }
   to {
     opacity: 1;
     translate: 0 0;
   }
 }
+/* 浮起式入场：回到底部按钮等单个元素出现时用 */
+@keyframes bw-rise-enter {
+  from {
+    opacity: 0;
+    translate: 0 6px;
+  }
+  to {
+    opacity: 1;
+    translate: 0 0;
+  }
+}
+/* 弹窗面板入场：与 DSH 自带的遮罩淡入同频，用独立 scale 不碰它的 transform 定位 */
+@keyframes bw-dialog-enter {
+  from {
+    opacity: 0;
+    scale: 0.96;
+  }
+  to {
+    opacity: 1;
+    scale: 1;
+  }
+}
 
 /* ── 14. 减少动态效果：去掉位移、缩放与循环动画 ───────────────────────── */
 @media (prefers-reduced-motion: reduce) {
-  .bw-hero,
-  :where([role='menu'], [role='listbox']) {
+  .bw-hero-lockup,
+  .bw-hero-slogan,
+  .bw-hero-meta,
+  [class*='toBottom'],
+  :where([role='menu'], [role='listbox']),
+  :where([role='dialog'][aria-modal='true'], [role='alertdialog']) {
     animation: none;
   }
   body :where(button, [role='button']):active,
@@ -1669,6 +1992,38 @@ body :where(button, [role='button']):not(:disabled):not([aria-disabled='true']):
 }
 `
 
+
+    /**
+     * Replay the blank-session cover's entrance when the user clicks
+     * "新会话" while the cover is already showing.
+     *
+     * The cover's three parts animate on mount, but React keeps the same node
+     * mounted when a blank session is requested from the blank session page,
+     * so a CSS animation alone plays only once. The replay only runs when the
+     * very same node is still there two frames later; a freshly mounted cover
+     * is already animating and must not be restarted.
+     */
+    function installHeroMotion() {
+      let frame = 0
+      const replay = () => {
+        for (const hero of document.querySelectorAll('.bw-hero')) {
+          hero.classList.add('bw-hero-restart')
+          void hero.offsetWidth
+          hero.classList.remove('bw-hero-restart')
+        }
+      }
+      const onClick = event => {
+        const target = event.target
+        if (!(target instanceof Element)) return
+        if (target.closest('[data-slot="sidebar.session.action"] button') === null) return
+        const before = document.querySelector('.bw-hero')
+        requestAnimationFrame(() => requestAnimationFrame(() => {
+          if (before !== null && document.querySelector('.bw-hero') === before) replay()
+        }))
+      }
+      document.addEventListener('click', onClick, true)
+      return () => { document.removeEventListener('click', onClick, true) }
+    }
 
     /** Re-project `document.title`, keeping the shell's own session titles. */
     function installTitle() {
@@ -1791,10 +2146,11 @@ body :where(button, [role='button']):not(:disabled):not([aria-disabled='true']):
           return () => { style.remove() }
         }, 'bywood: skin stylesheet')
 
-        // 3. Shell metadata: title + favicon + composer copy.
+        // 3. Shell metadata: title + favicon + composer copy + cover motion.
         ctx.effect(installTitle, 'bywood: document title')
         ctx.effect(installFavicon, 'bywood: favicon')
         ctx.effect(installCopy, 'bywood: composer copy')
+        ctx.effect(installHeroMotion, 'bywood: hero motion')
 
         // 4. Brand slots: BYWOOD mark, name and hero mark replace the fish.
         const slots = ctx.get('slots')

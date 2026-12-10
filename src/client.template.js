@@ -162,6 +162,38 @@ window.__ModuleLoader__.load({
     const SKIN = `__SKIN__`
 
 
+    /**
+     * Replay the blank-session cover's entrance when the user clicks
+     * "新会话" while the cover is already showing.
+     *
+     * The cover's three parts animate on mount, but React keeps the same node
+     * mounted when a blank session is requested from the blank session page,
+     * so a CSS animation alone plays only once. The replay only runs when the
+     * very same node is still there two frames later; a freshly mounted cover
+     * is already animating and must not be restarted.
+     */
+    function installHeroMotion() {
+      let frame = 0
+      const replay = () => {
+        for (const hero of document.querySelectorAll('.bw-hero')) {
+          hero.classList.add('bw-hero-restart')
+          void hero.offsetWidth
+          hero.classList.remove('bw-hero-restart')
+        }
+      }
+      const onClick = event => {
+        const target = event.target
+        if (!(target instanceof Element)) return
+        if (target.closest('[data-slot="sidebar.session.action"] button') === null) return
+        const before = document.querySelector('.bw-hero')
+        requestAnimationFrame(() => requestAnimationFrame(() => {
+          if (before !== null && document.querySelector('.bw-hero') === before) replay()
+        }))
+      }
+      document.addEventListener('click', onClick, true)
+      return () => { document.removeEventListener('click', onClick, true) }
+    }
+
     /** Re-project `document.title`, keeping the shell's own session titles. */
     function installTitle() {
       const swap = () => {
@@ -283,10 +315,11 @@ window.__ModuleLoader__.load({
           return () => { style.remove() }
         }, 'bywood: skin stylesheet')
 
-        // 3. Shell metadata: title + favicon + composer copy.
+        // 3. Shell metadata: title + favicon + composer copy + cover motion.
         ctx.effect(installTitle, 'bywood: document title')
         ctx.effect(installFavicon, 'bywood: favicon')
         ctx.effect(installCopy, 'bywood: composer copy')
+        ctx.effect(installHeroMotion, 'bywood: hero motion')
 
         // 4. Brand slots: BYWOOD mark, name and hero mark replace the fish.
         const slots = ctx.get('slots')

@@ -11,11 +11,15 @@
  */
 
 :root {
-  /* ───────────── 1. 中性色 [G] ───────────── */
-  --ui-surface-background: light-dark(#fdfcfc, #000000); /* 最底层，窗口留白 */
-  --ui-surface:            light-dark(#faf9f9, #0f0f0f); /* 应用画布 */
-  --ui-surface-bright:     light-dark(#ffffff, #1f1f1f); /* 抬起的面：输入框、侧栏、卡片、菜单 */
-  --ui-surface-dim:        light-dark(#f2f0f0, #171717); /* 陷下的面：选中行、行内代码、内嵌字段 */
+  /* ───────────── 1. 中性色（Antigravity 浅灰壳 + 纯白内嵌画布） ───────────── */
+  --ui-shell:              light-dark(#f7f8fa, #111315); /* 窗口外壳与侧栏：极浅冷微灰 / 沉静墨黑 */
+  --ui-surface-background: light-dark(#f7f8fa, #111315); /* 最底层，窗口留白 */
+  --ui-surface:            light-dark(#ffffff, #181a1d); /* 内嵌对话画布：纯白 / 深灰炭黑 */
+  --ui-surface-bright:     light-dark(#ffffff, #1f2328); /* 抬起的面：输入框、卡片、菜单 */
+  --ui-surface-dim:        light-dark(#f2f4f7, #22262c); /* 陷下的面：行内代码、内嵌字段 */
+  --ui-bubble-surface:     light-dark(#ffffff, #20242a); /* 用户消息气泡：轻盈纯白面配发丝描边 */
+  --ui-hairline-border:    light-dark(rgb(0 0 0 / 0.08), rgb(255 255 255 / 0.10)); /* 气泡与画布发丝描边 */
+  --ui-switch-track:       light-dark(rgb(0 0 0 / 0.16), rgb(255 255 255 / 0.22)); /* 开关关闭态轨道 */
   --ui-on-surface:         light-dark(#000000, #e6e6e6); /* 正文 */
   --ui-on-surface-variant: light-dark(rgb(0 0 0 / 0.55), rgb(255 255 255 / 0.55)); /* 次级文字，用透明度不用灰色十六进制 */
   --ui-on-surface-low:     light-dark(rgb(0 0 0 / 0.08), rgb(255 255 255 / 0.12)); /* 分隔线 */
@@ -79,10 +83,20 @@
   --ui-state-dragged: light-dark(rgb(0 0 0 / 0.16), rgb(230 230 230 / 0.16));
   --ui-state-disabled: light-dark(rgb(0 0 0 / 0.12), rgb(230 230 230 / 0.12));
 
-  /* ───────────── 7. 阴影 [G]：零偏移、大模糊、极低透明度；浮起的面不加描边 ───────────── */
+  /* ───────────── 7. 阴影与输入框：零偏移、大模糊、极低透明度；浮起的面不加描边 ───────────── */
   --ui-elevation-1: 0 0 20px 0 light-dark(rgb(0 0 0 / 0.04), rgb(0 0 0 / 0.28));
   --ui-elevation-2: 0 0 20px 0 light-dark(rgb(0 0 0 / 0.11), rgb(0 0 0 / 0.40));
-  --ui-elevation-composer: 0 2px 8px -2px light-dark(rgb(68 71 70 / 0.16), rgb(196 199 197 / 0.16));
+  /* 输入框：单层中性发丝描边 + 极淡中性投影（不带色相、不用渐变、不叠外框） */
+  --ui-elevation-composer:
+    0 0 0 1px light-dark(rgb(0 0 0 / 0.08), rgb(255 255 255 / 0.10)),
+    0 2px 10px -4px light-dark(rgb(0 0 0 / 0.12), rgb(0 0 0 / 0.45));
+  --ui-elevation-composer-focus:
+    0 0 0 1px light-dark(rgb(0 0 0 / 0.16), rgb(255 255 255 / 0.18)),
+    0 4px 16px -6px light-dark(rgb(0 0 0 / 0.16), rgb(0 0 0 / 0.55));
+  /* 用户消息气泡：无填充，靠这层投影在白画布上浮起来（Antigravity 的做法） */
+  --ui-elevation-bubble:
+    0 1px 2px 0 light-dark(rgb(0 0 0 / 0.07), rgb(0 0 0 / 0.45)),
+    0 6px 16px -6px light-dark(rgb(0 0 0 / 0.10), rgb(0 0 0 / 0.40));
 
   /* ───────────── 8. 圆角 [G] ───────────── */
   --ui-radius-xs: 4px;
@@ -174,8 +188,11 @@
   --ui-accent-fixed:     light-dark(#1E5754, #6AC1BD); /* 角标、状态点、进度头 */
   --ui-link:             light-dark(#B8502F, #D97E55); /* 赭石：链接与信号 */
 }
-/* 确保 DSH 深色模式和本地预览页都能正确翻转 light-dark() */
+/* 确保 DSH 深色模式和本地预览页都能正确翻转 light-dark()。
+   DSH 在 <html> 上写 data-ds-theme-source（light / dark / system），
+   在 <body> 上写 data-ds-dark-theme；预览页用 data-theme。 */
 html[data-theme='dark'],
+html[data-ds-theme-source='dark'],
 html:has(body[data-ds-dark-theme]) {
   color-scheme: dark;
 }
@@ -229,3 +246,90 @@ html:has(body[data-ds-dark-theme]) {
 :lang(zh) .t-body-s,     :lang(ja) .t-body-s,     :lang(ko) .t-body-s,
 :lang(zh) .t-title-s,    :lang(ja) .t-title-s,    :lang(ko) .t-title-s,
 :lang(zh) .t-label-s,    :lang(ja) .t-label-s,    :lang(ko) .t-label-s    { line-height: 21px; }
+
+/* ───────────── 15. 兼容回退：不支持 light-dark() 的浏览器 ─────────────
+   桌面端（Electron 44 / Chromium 144，macOS 与 Windows 同一构建）原生支持
+   light-dark()；这里只为网页版落在老版本 Safari / Firefox 时兜底：那种环境下
+   上面所有 light-dark() 变量会整体失效，面会变成透明。直接给浅色值，深色跟随
+   DSH 写在 <body> 上的 data-ds-dark-theme。 */
+@supports not (color: light-dark(#000000, #ffffff)) {
+  :root {
+    --ui-shell: #f7f8fa;
+    --ui-surface-background: #f7f8fa;
+    --ui-surface: #ffffff;
+    --ui-surface-bright: #ffffff;
+    --ui-surface-dim: #f2f4f7;
+    --ui-bubble-surface: #ffffff;
+    --ui-hairline-border: rgb(0 0 0 / 0.08);
+    --ui-switch-track: rgb(0 0 0 / 0.16);
+    --ui-on-surface: #000000;
+    --ui-on-surface-variant: rgb(0 0 0 / 0.55);
+    --ui-on-surface-low: rgb(0 0 0 / 0.08);
+    --ui-on-surface-disabled: rgb(0 0 0 / 0.38);
+    --ui-overlay-container: rgb(255 255 255 / 0.5);
+    --ui-inverse-surface: #303030;
+    --ui-inverse-on-surface: #f2f2f2;
+    --ui-scrim: rgb(18 19 23 / 0.36);
+    --ui-accent: #7ED1CD;
+    --ui-on-accent: #0f0f0f;
+    --ui-accent-container: #E3EFEF;
+    --ui-accent-fixed: #1E5754;
+    --ui-link: #B8502F;
+    --ui-focus-ring: #000000;
+    --ui-code-surface: #141414;
+    --ui-code-green: #2a9c00;
+    --ui-code-citron: #a09d25;
+    --ui-state-hover: rgb(0 0 0 / 0.08);
+    --ui-state-focus: rgb(0 0 0 / 0.08);
+    --ui-state-pressed: rgb(0 0 0 / 0.12);
+    --ui-state-dragged: rgb(0 0 0 / 0.16);
+    --ui-state-disabled: rgb(0 0 0 / 0.12);
+    --ui-elevation-1: 0 0 20px 0 rgb(0 0 0 / 0.04);
+    --ui-elevation-2: 0 0 20px 0 rgb(0 0 0 / 0.11);
+    --ui-elevation-composer: 0 0 0 1px rgb(0 0 0 / 0.08), 0 2px 10px -4px rgb(0 0 0 / 0.12);
+    --ui-elevation-composer-focus: 0 0 0 1px rgb(0 0 0 / 0.16), 0 4px 16px -6px rgb(0 0 0 / 0.16);
+    --ui-elevation-bubble: 0 1px 2px 0 rgb(0 0 0 / 0.07), 0 6px 16px -6px rgb(0 0 0 / 0.10);
+    --ui-spectrum: linear-gradient(90deg, #3c90ff 0%, #ad72ff 10%, #f96bd6 20%, #ff5a59 30%, #ff9238 40%, #ffcf03 50%, #88de42 60%, #60d673 70%, #00bdd2 80%, #4fa0ff 90%, #3c90ff 100%);
+    --wb-border: rgb(0 0 0 / 0.075);
+    --wb-hover: rgb(0 0 0 / 0.08);
+  }
+  body[data-ds-dark-theme] {
+    --ui-shell: #111315;
+    --ui-surface-background: #111315;
+    --ui-surface: #181a1d;
+    --ui-surface-bright: #1f2328;
+    --ui-surface-dim: #22262c;
+    --ui-bubble-surface: #20242a;
+    --ui-hairline-border: rgb(255 255 255 / 0.10);
+    --ui-switch-track: rgb(255 255 255 / 0.22);
+    --ui-on-surface: #e6e6e6;
+    --ui-on-surface-variant: rgb(255 255 255 / 0.55);
+    --ui-on-surface-low: rgb(255 255 255 / 0.12);
+    --ui-on-surface-disabled: rgb(230 230 230 / 0.38);
+    --ui-overlay-container: rgb(255 255 255 / 0.08);
+    --ui-inverse-surface: #e3e3e3;
+    --ui-inverse-on-surface: #303030;
+    --ui-scrim: rgb(0 0 0 / 0.55);
+    --ui-accent: #6AC1BD;
+    --ui-accent-container: #163B39;
+    --ui-accent-fixed: #6AC1BD;
+    --ui-link: #D97E55;
+    --ui-focus-ring: #ffffff;
+    --ui-code-surface: #171717;
+    --ui-code-green: #7ed71e;
+    --ui-code-citron: #e8fd00;
+    --ui-state-hover: rgb(230 230 230 / 0.08);
+    --ui-state-focus: rgb(230 230 230 / 0.08);
+    --ui-state-pressed: rgb(230 230 230 / 0.12);
+    --ui-state-dragged: rgb(230 230 230 / 0.16);
+    --ui-state-disabled: rgb(230 230 230 / 0.12);
+    --ui-elevation-1: 0 0 20px 0 rgb(0 0 0 / 0.28);
+    --ui-elevation-2: 0 0 20px 0 rgb(0 0 0 / 0.40);
+    --ui-elevation-composer: 0 0 0 1px rgb(255 255 255 / 0.10), 0 2px 10px -4px rgb(0 0 0 / 0.45);
+    --ui-elevation-composer-focus: 0 0 0 1px rgb(255 255 255 / 0.18), 0 4px 16px -6px rgb(0 0 0 / 0.55);
+    --ui-elevation-bubble: 0 1px 2px 0 rgb(0 0 0 / 0.45), 0 6px 16px -6px rgb(0 0 0 / 0.40);
+    --ui-spectrum: linear-gradient(90deg, #336ef3 0%, #9254ea 9%, #f63bb3 18%, #ed3733 27%, #ff6b2b 38%, #fec700 47%, #ffdb0f 56%, #57c200 65%, #00af57 74%, #009aaa 83%, #3279f9 92%, #336ef3 100%);
+    --wb-border: rgb(255 255 255 / 0.05);
+    --wb-hover: rgb(255 255 255 / 0.10);
+  }
+}

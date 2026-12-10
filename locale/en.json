@@ -1,7 +1,7 @@
 {
   "meta": {
     "title": "BYWOOD visual system",
-    "description": "Re-skins the Web GUI to the BYWOOD design system v6.3 (palette v5.1, values unchanged), unifying type, screen-track radii, the overlay formula and hairline depth, and replaces the product mark, wordmark, title and favicon with BYWOOD's.",
+    "description": "Re-skins DeepSeek Harness in the Gemini / Antigravity design language: a light-gray shell with a pure white inset canvas, hairline borders, 15px body text with lighter headings the larger they get, in both light and dark, while keeping the BYWOOD mark and its teal / ochre key colours.",
     "detail": "docs/DETAIL.md"
   }
 }
