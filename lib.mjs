@@ -54,14 +54,22 @@ export function validateIndex(index) {
       seen.add(version.version)
       if (!Number.isInteger(version.publishTimestamp) || version.publishTimestamp < 0) fail(`${vat}.publishTimestamp`, '要是 Unix 秒')
       const source = version.source
-      if (!source || source.type !== 'git') fail(`${vat}.source.type`, '这份索引只发 git 来源')
-      let url
-      try { url = new URL(source.url) } catch { fail(`${vat}.source.url`, '要是网址') }
-      if (url.protocol !== 'https:') fail(`${vat}.source.url`, '要是 https')
-      if (!/^(?:\/[^/]+){2,}$/.test(url.pathname) || /\.(?:tgz|tar\.gz)$/.test(url.pathname)) fail(`${vat}.source.url`, '写仓库页面的地址，不带 .git')
-      if (typeof source.commit !== 'string' || !COMMIT.test(source.commit)) fail(`${vat}.source.commit`, '要是小写的 40 位提交号')
-      if (source.path !== undefined && (typeof source.path !== 'string' || !PACKAGE_PATH.test(source.path) || /(^|\/)\.\.?(\/|$)/.test(source.path))) {
-        fail(`${vat}.source.path`, '要是仓库里的相对目录')
+      if (!source || (source.type !== 'git' && source.type !== 'npm')) fail(`${vat}.source.type`, '这份索引只发 git 或 npm 来源')
+      if (source.type === 'npm') {
+        if (source.registry !== undefined) {
+          let registry
+          try { registry = new URL(source.registry) } catch { fail(`${vat}.source.registry`, '要是网址') }
+          if (registry.protocol !== 'https:' && registry.protocol !== 'http:') fail(`${vat}.source.registry`, '要用 https 或 http')
+        }
+      } else {
+        let url
+        try { url = new URL(source.url) } catch { fail(`${vat}.source.url`, '要是网址') }
+        if (url.protocol !== 'https:') fail(`${vat}.source.url`, '要是 https')
+        if (!/^(?:\/[^/]+){2,}$/.test(url.pathname) || /\.(?:tgz|tar\.gz)$/.test(url.pathname)) fail(`${vat}.source.url`, '写仓库页面的地址，不带 .git')
+        if (typeof source.commit !== 'string' || !COMMIT.test(source.commit)) fail(`${vat}.source.commit`, '要是小写的 40 位提交号')
+        if (source.path !== undefined && (typeof source.path !== 'string' || !PACKAGE_PATH.test(source.path) || /(^|\/)\.\.?(\/|$)/.test(source.path))) {
+          fail(`${vat}.source.path`, '要是仓库里的相对目录')
+        }
       }
       if (version.engines !== undefined && typeof version.engines?.dsh !== 'string') fail(`${vat}.engines.dsh`, '要是版本范围')
     })
@@ -112,8 +120,14 @@ export function ensurePlugin(index, { name, title, description, icon, repository
   return index
 }
 
-/** 给一个插件加一条版本记录，新的排在最前面。同一个版本号已经在了就报错。 */
-export function addVersion(index, { name, version, commit, path, repository, engines, publishTimestamp }) {
+/**
+ * 给一个插件加一条版本记录，新的排在最前面。同一个版本号已经在了就报错。
+ *
+ * 两种来源：
+ *   - git：传 `commit` 与 `repository`（可带仓库内目录 `path`）；
+ *   - npm：传 `npm: true` 与可选的 `registry`，安装时 DSH 会拼成 `包名@版本`。
+ */
+export function addVersion(index, { name, version, commit, path, repository, npm, registry, engines, publishTimestamp }) {
   const plugin = index.plugins.find(entry => entry.name === name)
   if (!plugin) throw new Error(`索引里没有 ${name} 这个插件`)
   if (plugin.versions.some(entry => entry.version === version)) {
@@ -121,10 +135,13 @@ export function addVersion(index, { name, version, commit, path, repository, eng
   }
   const highest = plugin.versions.map(entry => entry.version).sort((a, b) => compareVersions(b, a))[0]
   if (highest && compareVersions(version, highest) <= 0) throw new Error(`${version} 不比索引里最高的 ${highest} 新`)
+  const source = npm === true
+    ? { type: 'npm', ...(registry === undefined ? {} : { registry }) }
+    : { type: 'git', url: repository, commit, ...(path ? { path } : {}) }
   plugin.versions.unshift({
     version,
     publishTimestamp,
-    source: { type: 'git', url: repository, commit, ...(path ? { path } : {}) },
+    source,
     ...(engines ? { engines: { dsh: engines } } : {}),
   })
   return validateIndex(index)

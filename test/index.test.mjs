@@ -82,6 +82,30 @@ test('同一版本不能登记两次，版本号必须更新', () => {
   }), /不比索引里最高的/)
 })
 
+test('npm 来源：可以登记，registry 可选且要合法', () => {
+  const index = baseIndex()
+  addVersion(index, {
+    name: 'bywood-dsh-theme', version: '2.0.4', npm: true,
+    registry: 'https://registry.npmjs.org/', publishTimestamp: 1_800_000_200,
+  })
+  assert.deepEqual(index.plugins[0].versions[0].source, {
+    type: 'npm',
+    registry: 'https://registry.npmjs.org/',
+  })
+  addVersion(index, {
+    name: 'bywood-dsh-theme', version: '2.0.5', npm: true, publishTimestamp: 1_800_000_300,
+  })
+  assert.deepEqual(index.plugins[0].versions[0].source, { type: 'npm' })
+  assert.equal(validateIndex(index).format, 1)
+
+  const bad = baseIndex()
+  bad.plugins[0].versions[0].source = { type: 'npm', registry: 'ftp://registry.example/' }
+  assert.throws(() => validateIndex(bad), /registry/)
+  const badType = baseIndex()
+  badType.plugins[0].versions[0].source = { type: 'tarball', url: 'https://example.com/x.tgz' }
+  assert.throws(() => validateIndex(badType), /source\.type/)
+})
+
 test('新版本排在前面', () => {
   const index = baseIndex()
   addVersion(index, {
