@@ -29,7 +29,11 @@ Light, dark, follow-system and the text size are still set in Settings. Uninstal
 
 ## Updates
 
-If you installed from this plugin index, new versions show an "Update" button on the plugins page. If the old look stays after an update, refresh the page; `data-bywood-version` on the page root shows the version in use.
+New versions show an "Update" button under Plugins → Discover.
+
+If it says a new version exists but there is no button, that copy came from npm (2.0.4). Uninstall it and install it again from Discover; the button appears from then on.
+
+If the old look stays after an update, refresh the page; `data-bywood-version` on the page root shows the version in use.
 
 ## Out of reach
 
