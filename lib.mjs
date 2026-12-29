@@ -104,19 +104,22 @@ export function compareVersions(a, b) {
 
 /**
  * 确认索引里有这个插件条目；没有就按包清单建一条空版本的条目。
- * 图标和文案来自仓库当前工作区，只有第一次登记时用得到。
+ * 已经有了就把标题、描述、图标、作者、仓库地址换成这次传进来的：
+ * 「发现」列表读的是这里，不跟着换就会一直显示第一版的样子。版本记录不动。
  */
 export function ensurePlugin(index, { name, title, description, icon, repository, author }) {
-  if (index.plugins.some(entry => entry.name === name)) return index
-  index.plugins.push({
+  const found = index.plugins.findIndex(entry => entry.name === name)
+  const entry = {
     name,
     title,
     description,
     ...(icon === undefined ? {} : { icon }),
     ...(author === undefined ? {} : { author }),
     repository: { url: repository },
-    versions: [],
-  })
+    versions: found === -1 ? [] : index.plugins[found].versions,
+  }
+  if (found === -1) index.plugins.push(entry)
+  else index.plugins[found] = entry
   return index
 }
 

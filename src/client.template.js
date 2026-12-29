@@ -1,27 +1,19 @@
 /**
  * BYWOOD 芭梧 — client half.
  *
- * Re-skins the whole DeepSeek Harness Web GUI in the Gemini / Antigravity
- * design language, keeping BYWOOD's own logo and key colours (teal / ochre).
- * The skin is assembled by `scripts/build.mjs` from three sources:
+ * Re-skins the DeepSeek Harness web GUI with the BYWOOD design system (v7.1):
+ * teal, ink and white, plus one orange that only ever means "needs you".
+ * `scripts/build.mjs` assembles this file; edit the sources, not client.js:
  *
- *   - `src/dsh-token-map.json` — the DSH colour mapping, with the accent roles
- *     swapped for BYWOOD's teal / ochre. `ctx.theme.overrideTokens(...)` stacks
- *     it over the built-in light/dark themes, so components keep reading the
- *     same `--dsw-alias-*` names and never branch on the colour scheme.
- *   - `src/tokens.css` — every value the style uses (neutrals, type scale,
- *     radii, shadows, motion, fonts).
- *   - `styles/components.css` — what tokens cannot express: font stacks,
- *     elevation, and the handful of components that need selectors.
+ *   - `docs/palette.json` + `src/dsh-tokens.mjs` — the DSH colour mapping.
+ *     `ctx.theme.overrideTokens(...)` stacks it over the built-in light/dark
+ *     themes, so components keep reading the same `--dsw-*` names.
+ *   - `src/tokens.css` — type, radii and motion.
+ *   - `styles/components.css` — what variables cannot express.
  *
  * The bundle is a lazy factory: nothing here runs until the module is
  * materialised. Every document-level resource is installed inside `apply`
  * through `ctx.effect`, so unloading the plugin (or HMR) removes it again.
- *
- * `sidebar.brand.mark`, `sidebar.brand.name` and `conversation.hero.brand.mark`
- * are replaced with the BYWOOD square icon and 芭梧 wordmark; the browser title
- * and favicon are projected to BYWOOD, because the shipped shell hardcodes its
- * product title and icon.
  */
 
 window.__ModuleLoader__.load({
@@ -34,13 +26,13 @@ window.__ModuleLoader__.load({
     const React = require('react')
     const h = React.createElement
 
-    /** Generated: DSH alias token → BYWOOD palette value for light and dark. */
+    /** Generated: DSH colour variable → BYWOOD palette value for light and dark. */
     const THEME_TOKENS = __THEME_TOKENS__
 
-    /** Generated: inline geometry of the BYWOOD logo originals (logo/*.svg). */
+    /** Generated: inline geometry of the BYWOOD logo originals (src/assets/*.svg). */
     const BRAND = __BRAND_SVG__
 
-    /** Generated: the BYWOOD app icon (logo/icon.svg) verbatim. */
+    /** Generated: the BYWOOD app icon (src/assets/icon.svg) verbatim. */
     const APP_ICON = __ICON_SVG__
 
     const PLUGIN_ID = 'bywood-dsh-theme'
@@ -62,137 +54,54 @@ window.__ModuleLoader__.load({
     const COPY_BYWOOD_LEAD = '说说这一轮要推进什么'
     const COPY_TAIL_PATTERN = /[,，]\s*\/\s*调用指令[\s\S]*$/
 
+    /** Logo teal: the same in light and dark, and only ever used on the logo itself. */
+    const LOGO_TEAL = 'var(--bw-field-brand)'
 
-
-    /** Wordmark-only tight viewBox (excludes the left mountain mark in horizontal.svg). */
-    const WORDMARK_VIEWBOX = '317 20 417 72'
-    const WORDMARK_RATIO = 417 / 72
-
-
-    /**
-     * Square brand mark: the logo's four-band mountain on the brand field.
-     * Uses the four-band geometry of logo/icon.svg at every size, because the
-     * single-band icon-small variant reads as a bare arc and breaks likeness
-     * with the logo the user sees on the desktop icon.
-     */
-    function BywoodIcon({ size }) {
-      return h('span', {
+    /** The app icon, for the places DSH draws its own small square mark. */
+    function BrandMark({ size }) {
+      const edge = size || 24
+      return h('svg', {
         className: 'bw-icon',
-        style: { width: size + 'px', height: size + 'px' },
-        'aria-hidden': 'true',
-      }, h('svg', {
         viewBox: BRAND.iconViewBox,
-        width: size,
-        height: size,
+        width: edge,
+        height: edge,
         focusable: 'false',
         'aria-hidden': 'true',
-        dangerouslySetInnerHTML: { __html: BRAND.iconMarkBody },
-      }))
+        dangerouslySetInnerHTML: {
+          __html: `<rect width="512" height="512" fill="${LOGO_TEAL}"/>` + BRAND.iconMarkBody,
+        },
+      })
     }
 
-    /** The wordmark: BYWOOD with the W in the brand colour, tightly cropped so it centers cleanly. */
-    function BywoodWordmark({ height }) {
+    /** Slot `sidebar.brand.name`: the horizontal logo, geometry and colours as drawn. */
+    function BrandName() {
       return h('svg', {
-        viewBox: WORDMARK_VIEWBOX,
-        height,
-        width: Math.round(height * WORDMARK_RATIO),
+        className: 'bw-logo',
+        viewBox: BRAND.horizontalViewBox,
+        height: 20,
         role: 'img',
         'aria-label': 'BYWOOD',
-        className: 'bw-wordmark',
         focusable: 'false',
       },
+      h('path', { fill: LOGO_TEAL, d: BRAND.markPath }),
       h('path', { fill: 'currentColor', d: BRAND.wordmarkPath }),
-      h('path', { fill: 'var(--dsw-alias-brand-primary)', d: BRAND.wPath }))
+      h('path', { fill: LOGO_TEAL, d: BRAND.wPath }))
     }
 
-    /** 芭梧 beside the mark, in the BYWOOD display face. */
-    function BywoodName() {
-      return h('span', { className: 'bw-name' },
-        h('span', { className: 'bw-name-cn' }, '芭梧'),
-        h('span', { className: 'bw-name-en' }, 'BYWOOD'))
-    }
-
-    /** Quiet time-of-day greeting + date for the blank-session hero. */
-    function heroGreeting() {
-      const now = new Date()
-      const hour = now.getHours()
-      const greet = hour >= 5 && hour < 11 ? '早安'
-        : hour >= 11 && hour < 14 ? '午安'
-        : hour >= 14 && hour < 18 ? '下午好'
-        : hour >= 18 && hour < 23 ? '晚上好'
-        : '夜深了'
-      const weekdays = ['周日', '周一', '周二', '周三', '周四', '周五', '周六']
-      return `${greet} · ${now.getMonth() + 1}月${now.getDate()}日 ${weekdays[now.getDay()]}`
-    }
-
-    /**
-     * The empty-session opener: a compact brand lockup (mountain mark + wordmark)
-     * above BYWOOD's own slogan and a quiet time-aware greeting; DSH's own
-     * headline text is hidden in CSS.
-     */
-    function BywoodHero() {
+    /** Slot `conversation.hero.brand.mark`: the empty-session cover. */
+    function HeroMark() {
       return h('div', { className: 'bw-hero' },
-        h('div', { className: 'bw-hero-lockup' },
-          h(BywoodIcon, { size: 28 }),
-          h(BywoodWordmark, { height: 20 })),
-        h('p', { className: 'bw-hero-slogan' }, '结构性复利 AI 工作台'),
-        h('p', { className: 'bw-hero-meta' }, heroGreeting()))
+        h('svg', {
+          className: 'bw-hero-mark',
+          viewBox: BRAND.markViewBox,
+          focusable: 'false',
+          'aria-hidden': 'true',
+        }, h('path', { fill: 'currentColor', d: BRAND.markPath })),
+        h('p', { className: 'bw-hero-line' }, '结构性复利 AI 工作台'))
     }
 
-    /** Slot `sidebar.brand.mark` and `conversation.hero.brand.mark`. */
-    function BrandMark({ size }) {
-      return h(BywoodIcon, { size: size || 32 })
-    }
-
-    /** Slot `conversation.hero.brand.mark`: the editorial lockup. */
-    function HeroMark({ size }) {
-      return h(BywoodHero, { size })
-    }
-
-    /** Slot `sidebar.brand.name`. */
-    function BrandName() {
-      return h(BywoodName, {})
-    }
-
-    /**
-     * The skin stylesheet. Only custom properties are coloured; every literal
-     * here is geometry, a structural keyword, or a BYWOOD field/focus rule the
-     * palette has no token for.
-     */
+    /** Generated: fonts, palette variables, tokens.css and components.css. */
     const SKIN = `__SKIN__`
-
-
-    /**
-     * Replay the blank-session cover's entrance when the user clicks
-     * "新会话" while the cover is already showing.
-     *
-     * The cover's three parts animate on mount, but React keeps the same node
-     * mounted when a blank session is requested from the blank session page,
-     * so a CSS animation alone plays only once. The replay only runs when the
-     * very same node is still there two frames later; a freshly mounted cover
-     * is already animating and must not be restarted.
-     */
-    function installHeroMotion() {
-      let frame = 0
-      const replay = () => {
-        for (const hero of document.querySelectorAll('.bw-hero')) {
-          hero.classList.add('bw-hero-restart')
-          void hero.offsetWidth
-          hero.classList.remove('bw-hero-restart')
-        }
-      }
-      const onClick = event => {
-        const target = event.target
-        if (!(target instanceof Element)) return
-        if (target.closest('[data-slot="sidebar.session.action"] button') === null) return
-        const before = document.querySelector('.bw-hero')
-        requestAnimationFrame(() => requestAnimationFrame(() => {
-          if (before !== null && document.querySelector('.bw-hero') === before) replay()
-        }))
-      }
-      document.addEventListener('click', onClick, true)
-      return () => { document.removeEventListener('click', onClick, true) }
-    }
 
     /** Re-project `document.title`, keeping the shell's own session titles. */
     function installTitle() {
@@ -208,7 +117,8 @@ window.__ModuleLoader__.load({
     }
 
     /** Replace the shipped favicon with the BYWOOD app icon. */
-    function installFavicon() {      const added = []
+    function installFavicon() {
+      const added = []
       const href = 'data:image/svg+xml;base64,' + btoa(unescape(encodeURIComponent(APP_ICON)))
       for (const link of [...document.querySelectorAll('link[rel~="icon"], link[rel="apple-touch-icon"]')]) {
         link.remove()
@@ -225,38 +135,36 @@ window.__ModuleLoader__.load({
     }
 
     /**
-     * Rewrite the composer placeholder and streaming status text into BYWOOD's
-     * voice. The visible placeholder is a plain `[data-composer-placeholder]`
-     * element marked aria-hidden, so replacing its text is purely cosmetic; the
-     * contenteditable keeps its own aria-label (a functional description)
-     * untouched. The editor remounts the node on phase changes, so a
-     * MutationObserver re-applies the swap, coalesced through requestAnimationFrame
-     * to stay cheap while a response is streaming.
+     * Rewrite two lines of shipped copy into BYWOOD's voice: the composer
+     * placeholder, and the running status ("深度求索中…" → "芭梧推演中…").
      *
-     * The streaming status text ("深度求索中，用时 X 秒 …") is also rewritten:
-     * "深度求索中" -> "芭梧推演中", preserving the timing suffix.
+     * React owns both nodes. Assigning `textContent` would swap its text node
+     * for a new one, and React then throws while unmounting ("The node to be
+     * removed is not a child of this node") and takes the whole composer down
+     * with it. So only the characters inside the existing text node change.
+     *
+     * Both nodes remount as the conversation moves on, hence the observer; work
+     * is coalesced into one frame and looks at these two places only, which
+     * keeps it cheap while an answer is streaming.
      */
     function installCopy() {
       let frame = 0
+      const rewrite = (selector, change) => {
+        for (const root of document.querySelectorAll(selector)) {
+          const walker = document.createTreeWalker(root, NodeFilter.SHOW_TEXT)
+          for (let node = walker.nextNode(); node !== null; node = walker.nextNode()) {
+            const next = change(node.data)
+            if (next !== node.data) node.data = next
+          }
+        }
+      }
       const applyCopy = () => {
         frame = 0
-        // Composer placeholder
-        for (const node of document.querySelectorAll('[data-composer-placeholder]')) {
-          const text = node.textContent || ''
-          if (!text.includes('调用指令')) continue
-          if (text.startsWith(COPY_BYWOOD_LEAD)) continue
+        rewrite('[data-composer-placeholder]', text => {
           const tail = text.match(COPY_TAIL_PATTERN)
-          if (tail === null) continue
-          node.textContent = COPY_BYWOOD_LEAD + tail[0]
-        }
-        // Streaming status text
-        for (const node of document.body.querySelectorAll('*')) {
-          if (node.children.length > 0) continue
-          const text = node.textContent || ''
-          if (!text.includes('深度求索中')) continue
-          if (text.includes('芭梧推演中')) continue
-          node.textContent = text.replace(/深度求索中/g, '芭梧推演中')
-        }
+          return tail === null ? text : COPY_BYWOOD_LEAD + tail[0]
+        })
+        rewrite('[data-chat-running]', text => text.replace('深度求索中', '芭梧推演中'))
       }
       const schedule = () => {
         if (frame !== 0) return
@@ -305,7 +213,7 @@ window.__ModuleLoader__.load({
           ctx.effect(() => theme.overrideTokens(PLUGIN_ID, THEME_TOKENS), 'bywood: theme tokens')
         }
 
-        // 2. Structural skin: one plugin-owned stylesheet plus the material tokens.
+        // 2. Structural skin: one plugin-owned stylesheet.
         ctx.effect(() => {
           const style = document.createElement('style')
           style.dataset.plugin = PLUGIN_ID
@@ -315,11 +223,10 @@ window.__ModuleLoader__.load({
           return () => { style.remove() }
         }, 'bywood: skin stylesheet')
 
-        // 3. Shell metadata: title + favicon + composer copy + cover motion.
+        // 3. Shell metadata: title, favicon, composer copy.
         ctx.effect(installTitle, 'bywood: document title')
         ctx.effect(installFavicon, 'bywood: favicon')
         ctx.effect(installCopy, 'bywood: composer copy')
-        ctx.effect(installHeroMotion, 'bywood: hero motion')
 
         // 4. Brand slots: BYWOOD mark, name and hero mark replace the fish.
         const slots = ctx.get('slots')

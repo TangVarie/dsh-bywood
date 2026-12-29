@@ -1,119 +1,85 @@
 #!/usr/bin/env node
-// 样式自检：把 SKILL.md 里能机器判定的规则逐条扫一遍。零依赖，macOS / Windows / Linux 通用。
-// 用法：node tools/check-style.mjs <文件或目录> [...]     支持 .css 与 .html（取 <style> 内容）
-// 退出码：有"错误"为 1，只有"提示"为 0。
-import { readFileSync, readdirSync, statSync } from 'node:fs'
-import { join, extname } from 'node:path'
+// 样式自检，零依赖。退出码：有问题为 1。
+//
+//   node scripts/check-style.mjs                 按设计系统 v7.1 的几条硬规矩扫一遍
+//   node scripts/check-style.mjs --dsh <目录>     再核对皮肤用到的类名、变量在这一版 DSH 里还在不在
+//                                                （目录里要有 dsh-client-ui-* 这些包，例如
+//                                                 <DSH 安装目录>/node_modules/@deepseek-ai）
+//
+// 确有理由的例外，在那一行末尾写注释，以「ok:」开头说明原因。
+import { existsSync, readFileSync, readdirSync } from 'node:fs'
+import { dirname, join, relative } from 'node:path'
+import { fileURLToPath } from 'node:url'
+import { themeTokens } from '../src/dsh-tokens.mjs'
 
-const FONT_SIZES = new Set([13, 15, 17, 20, 24, 28, 32, 36, 42])
-const RADII = new Set([0, 4, 6, 8, 12, 16, 20, 24, 28, 32, 40, 48, 9999])
-const AI_MOMENT = /working|shimmer|spectrum|glow|greeting/i
+const ROOT = join(dirname(fileURLToPath(import.meta.url)), '..')
+const SHEETS = ['src/tokens.css', 'styles/components.css']
+const FONT_SIZES = new Set([12, 14, 16, 24, 32])
 
-const files = []
-const collect = p => {
-  const s = statSync(p)
-  if (s.isDirectory()) { for (const n of readdirSync(p)) if (n !== 'node_modules' && !n.startsWith('.')) collect(join(p, n)) }
-  else if (['.css', '.html'].includes(extname(p).toLowerCase())) files.push(p)
-}
-process.argv.slice(2).forEach(collect)
-if (!files.length) { console.error('用法：node tools/check-style.mjs <文件或目录> [...]'); process.exit(2) }
+const problems = []
+const report = (file, line, message) => problems.push(`${file}:${line}  ${message}`)
 
-const cssOf = (path) => {
-  const text = readFileSync(path, 'utf8')
-  if (extname(path).toLowerCase() !== '.html') return text
-  return [...text.matchAll(/<style[^>]*>([\s\S]*?)<\/style>/gi)].map(m => m[1]).join('\n')
-}
-
-// 把样式表拆成"叶子规则"：{ selector, context（外层 @ 规则）, decls }
-const parse = (css) => {
-  css = css.replace(/\/\*[\s\S]*?\*\//g, '').replace(/url\(\s*(["']?)data:[^)]*\)/g, 'url($1data:)')
-  const rules = []; const stack = []; let buf = ''
-  for (let i = 0; i < css.length; i++) {
-    const ch = css[i]
-    if (ch === '{') { stack.push({ prelude: buf.trim(), body: '', leaf: true }); buf = '' }
-    else if (ch === '}') {
-      const top = stack.pop(); if (!top) continue
-      top.body += buf; buf = ''
-      if (stack.length) stack[stack.length - 1].leaf = false
-      if (top.leaf) rules.push({ selector: top.prelude, context: stack.map(s => s.prelude).join(' '), decls: top.body })
-    }
-    else if (ch === ';' && stack.length) { stack[stack.length - 1].body += buf + ';'; buf = '' }
-    else if (ch === ';') buf = ''
-    else buf += ch
-  }
-  return rules
-}
-
-const declsOf = (body) => body.split(';').map(d => d.trim()).filter(Boolean).map(d => {
-  const i = d.indexOf(':'); return i < 0 ? null : [d.slice(0, i).trim().toLowerCase(), d.slice(i + 1).trim()]
-}).filter(Boolean)
-
-const out = []
-const report = (level, file, rule, msg) => out.push({ level, file, where: (rule.context ? rule.context + ' ' : '') + rule.selector, msg })
-
-for (const file of files) {
-  const css = cssOf(file)
-  if (/@import[^;]*https?:/i.test(css)) report('错误', file, { selector: '@import', context: '' }, '@import 引用了远程样式表，资源必须随插件打包')
-  for (const rule of parse(css)) {
-    if (/^@font-face/i.test(rule.selector) || /@keyframes/i.test(rule.context)) continue
-    const decls = declsOf(rule.decls)
-    const get = name => decls.filter(d => d[0] === name).map(d => d[1]).pop()
-    const E = m => report('错误', file, rule, m), W = m => report('提示', file, rule, m)
-
-    for (const [prop, value] of decls) {
-      if (/!important/.test(value)) W(`${prop} 用了 !important`)
-      if (prop.startsWith('--')) { if (/url\(\s*["']?https?:/i.test(value)) E('变量里引用了远程地址'); continue }
-
-      // 颜色：组件样式里不允许字面量
-      if (/#[0-9a-f]{3,8}\b|\b(rgba?|hsla?|oklch|oklab|lab|lch|color)\(/i.test(value.replace(/var\([^)]*\)/g, '')) && !/^(mask|-webkit-mask)/.test(prop)) E(`${prop} 里写了颜色字面量，改用 tokens.css 的变量`)
-      // 远程资源
-      if (/url\(\s*["']?https?:/i.test(value)) E(`${prop} 引用了远程地址，资源必须随插件打包`)
-      // 渐变只属于"模型正在工作"的元素
-      if (/gradient\(/i.test(value) && !/^(mask|-webkit-mask)/.test(prop) && !AI_MOMENT.test(rule.selector)) E(`${prop} 用了渐变；渐变只允许出现在表示模型正在工作的元素上`)
-      // 圆角
-      if (prop.startsWith('border') && prop.endsWith('radius')) for (const m of value.matchAll(/(\d+(?:\.\d+)?)px/g)) if (!RADII.has(+m[1])) W(`圆角 ${m[1]}px 不在刻度内（4/6/8/12/16/20/24/28/32/40/48/胶囊）`)
-      // 字号
-      if (prop === 'font-size' || prop === 'font') {
-        const m = prop === 'font' ? value.match(/(\d+(?:\.\d+)?)px(?=\s*\/|\s)/) : value.match(/^(\d+(?:\.\d+)?)px$/)
-        if (m && !FONT_SIZES.has(+m[1])) W(`字号 ${m[1]}px 不在字阶内（13/15/17/20/24/28/32/36/42）`)
-      }
-      // 字重
-      if (prop === 'font-weight' || prop === 'font') {
-        const w = prop === 'font' ? (value.match(/^\s*(?:italic\s+|normal\s+)?(\d{3}|bold|bolder|lighter)\b/) || [])[1] : value
-        if (w !== undefined && w !== '') {
-          if (/^(bold|bolder)$/.test(w) || +w >= 700) E(`字重 ${w}：全系统最重只到 600（对应拉丁 wght 540）`)
-          else if (/^lighter$/.test(w) || (+w > 0 && +w < 400)) E(`字重 ${w}：font-weight 不得低于 400，否则中文会落到系统的细体；更轻的拉丁字重写在 font-variation-settings 里`)
-          else if (+w === 600) { const m = (get('font-variation-settings') || '').match(/"wght"\s+(\d+)/); if (!m || +m[1] > 560) E('font-weight 600 必须同时写 font-variation-settings，且 "wght" 不超过 540') }
-        }
-      }
-      // 可变字体轴写全
-      if (prop === 'font-variation-settings' && !/^(inherit|normal|initial|unset)$/.test(value) && !/^var\(/.test(value)) for (const axis of ['wght', 'wdth', 'ROND']) if (!value.includes(`"${axis}"`)) E(`font-variation-settings 缺少 "${axis}"，漏写的轴会被重置`)
-      // 字距
-      if (prop === 'letter-spacing' && !/^(0|0px|0em|normal)$/.test(value) && get('text-transform') !== 'uppercase') W(`字距 ${value}：这套字阶的字距一律为 0`)
-      // 字体族
-      if ((prop === 'font-family' || prop === 'font') && /["']/.test(value)) W(`${prop} 写了具体字体名，改用 var(--ui-font-text) / var(--ui-font-code)`)
-      // 阴影
-      if (prop === 'box-shadow' && !/^(none|inherit|unset|initial)$/.test(value) && value.replace(/var\([^)]*\)/g, '').replace(/[\s,]/g, '') !== '') E('box-shadow 写了字面量，改用 --ui-elevation-* 变量')
-      // 缓动
-      if (prop === 'transition' || prop === 'animation' || prop.endsWith('timing-function')) {
-        if (/\bease(-in|-out|-in-out)?\b/.test(value.replace(/var\([^)]*\)/g, ''))) E(`${prop} 用了 ease 关键字，改用 var(--ui-ease-*)`)
-        if (/\blinear\b/.test(value) && !/\binfinite\b/.test(value) && prop !== 'transition') W(`${prop} 用了 linear；只有无限循环的进度类动画才用匀速`)
-        if (/\blinear\b/.test(value) && prop === 'transition') E('transition 用了 linear，改用 var(--ui-ease-standard)')
-      }
-      // 平台差异
-      if (/font-smoothing/.test(prop)) E(`${prop} 只在 macOS 生效，会让两个系统的字重观感不一致`)
-      if (prop === 'backdrop-filter' && !get('background') && !get('background-color')) E('backdrop-filter 必须同时给不透明度足够的底色，不能靠模糊保证可读性')
-    }
-
-    // 浮起的面不同时带描边
-    const shadow = get('box-shadow'), border = get('border')
-    if (shadow && shadow !== 'none' && border && !/^(0|none|0px)\b/.test(border)) E('同一条规则既有 box-shadow 又有 border：浮起的面不加描边')
-    // hover 必须包在 (hover: hover) 里
-    if (/:hover/.test(rule.selector) && !/hover:\s*hover/.test(rule.context)) E(':hover 没有包在 @media (hover: hover) 里')
+/** 每条声明一行一行地看；这两份样式表都是一条声明占一行或几行、以分号结尾。 */
+function* declarations(text) {
+  const bare = text.replace(/\/\*[\s\S]*?\*\//g, comment => comment.replace(/[^\n]/g, ' '))
+  const pattern = /(?<=[{;\s])(-{0,2}[a-z][\w-]*)\s*:\s*([^;{}]+);/g
+  const lines = text.split('\n')
+  for (const match of bare.matchAll(pattern)) {
+    const line = bare.slice(0, match.index).split('\n').length
+    if (/\/\* ok: /.test(lines[line - 1])) continue
+    yield { line, prop: match[1], value: match[2].trim().replace(/\s+/g, ' ') }
   }
 }
 
-const errors = out.filter(o => o.level === '错误').length
-for (const o of out) console.log(`[${o.level}] ${o.file}\n    ${o.where.slice(0, 140)}\n    ${o.msg}`)
-console.log(`\n共扫描 ${files.length} 个文件：${errors} 个错误，${out.length - errors} 个提示`)
-process.exit(errors ? 1 : 0)
+for (const file of SHEETS) {
+  for (const { line, prop, value } of declarations(readFileSync(join(ROOT, file), 'utf8'))) {
+    const literal = value.replace(/var\([^()]*\)/g, '')
+    if (/#[0-9a-f]{3,8}\b|\b(rgba?|hsla?|oklch|color-mix)\(/i.test(literal)) report(file, line, `${prop} 写了颜色字面量，改用 --bw-* 或 --dsw-*`)
+    if (/gradient\(/.test(value)) report(file, line, `${prop} 用了渐变`)
+    if (/!important/.test(value)) report(file, line, `${prop} 用了 !important`)
+    if (/url\(\s*["']?https?:/i.test(value)) report(file, line, `${prop} 引用了远程地址，资源必须内嵌`)
+    if (/filter$/.test(prop) && value !== 'none') report(file, line, `${prop}：不用模糊和滤镜`)
+    if (prop === 'box-shadow' && value !== 'none') report(file, line, `box-shadow：没有投影；焦点框写 /* ok: 焦点框 */`)
+    if (/^border-(left|right|inline-start|inline-end)(-width|-color)?$/.test(prop) && !/^(0|none|transparent)$/.test(value)) report(file, line, `${prop}：不给某一边单独加粗上色`)
+    if (prop.endsWith('radius') && !prop.startsWith('--') && !/^(0|var\(--dsw-radius-\w+\))$/.test(value)) report(file, line, `${prop}: ${value}，圆角只读 --dsw-radius-*`)
+    if (prop === 'font-size' || /^--dsw-font-.*font-size$/.test(prop)) {
+      const size = value.match(/^(\d+(?:\.\d+)?)px$/)
+      if (size && !FONT_SIZES.has(Number(size[1]))) report(file, line, `字号 ${size[1]}px 不在 12 / 14 / 16 / 24 / 32 里`)
+    }
+  }
+}
+
+const dsh = process.argv.includes('--dsh') ? process.argv[process.argv.indexOf('--dsh') + 1] : undefined
+if (dsh !== undefined) {
+  if (!existsSync(dsh)) { console.error(`找不到 ${dsh}`); process.exit(2) }
+  const sources = []
+  const walk = dir => {
+    for (const entry of readdirSync(dir, { withFileTypes: true })) {
+      if (entry.name === 'node_modules' || entry.name === 'lib') continue
+      const path = join(dir, entry.name)
+      if (entry.isDirectory()) walk(path)
+      else if (/\.(css|tsx?|html)$/.test(entry.name)) sources.push(readFileSync(path, 'utf8'))
+    }
+  }
+  for (const name of readdirSync(dsh)) if (name.startsWith('dsh')) walk(join(dsh, name))
+  const all = sources.join('\n')
+  if (sources.length === 0) { console.error(`${relative('.', dsh)} 里没有 DSH 的界面源码`); process.exit(2) }
+
+  const css = SHEETS.map(file => readFileSync(join(ROOT, file), 'utf8')).join('\n')
+  for (const name of new Set([...css.matchAll(/:local\(([\w-]+)\)/g)].map(match => match[1]))) {
+    if (!new RegExp(`\\.${name}(?![\\w-])`).test(all)) problems.push(`类名 .${name} 在这一版 DSH 里没有了`)
+  }
+  for (const name of new Set([...css.matchAll(/\[(data-[\w-]+)/g)].map(match => match[1]))) {
+    if (name !== 'data-theme' && !all.includes(name)) problems.push(`属性 ${name} 在这一版 DSH 里没有了`)
+  }
+  const tokens = Object.keys(themeTokens(JSON.parse(readFileSync(join(ROOT, 'docs/palette.json'), 'utf8'))))
+  for (const name of tokens) if (!new RegExp(`${name}(?![\\w-])`).test(all)) problems.push(`变量 ${name} 在这一版 DSH 里没有了`)
+  const known = new Set(tokens)
+  const colours = new Set([...all.matchAll(/^\s*(--dsw-(?:alias|specific)-[\w-]+)\s*:/gm)].map(match => match[1]))
+  const used = [...colours].filter(name => !known.has(name) && new RegExp(`var\\(${name}[,)]`).test(all))
+  if (used.length > 0) console.log(`DSH 在用、皮肤没有改的颜色变量（不算问题，看一眼要不要补）：\n  ${used.join('\n  ')}`)
+}
+
+for (const problem of problems) console.log(problem)
+console.log(problems.length === 0 ? '样式检查：没有问题' : `样式检查：${problems.length} 处要改`)
+process.exit(problems.length === 0 ? 0 : 1)

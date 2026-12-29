@@ -1,7 +1,7 @@
 {
   "meta": {
     "title": "芭梧 BYWOOD 视觉系统",
-    "description": "按 Gemini / Antigravity 的设计语言重绘 DeepSeek Harness 界面：浅灰外壳 + 纯白内嵌画布、轻盈发丝描边、15px 正文与越大的标题越轻、明暗双模式，保留芭梧标志与青赭重点色。",
+    "description": "把 DeepSeek Harness 的界面换成芭梧线上设计系统的样子：青、墨、白，加一点只用来提醒你处理的亮橘。亮色、深色各一套。",
     "detail": "docs/DETAIL.zh.md"
   }
 }
