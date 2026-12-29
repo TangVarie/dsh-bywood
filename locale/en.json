@@ -1,7 +1,7 @@
 {
   "meta": {
     "title": "BYWOOD visual system",
-    "description": "Re-skins DeepSeek Harness in the Gemini / Antigravity design language: a light-gray shell with a pure white inset canvas, hairline borders, 15px body text with lighter headings the larger they get, in both light and dark, while keeping the BYWOOD mark and its teal / ochre key colours.",
+    "description": "Puts the BYWOOD online design system on DeepSeek Harness: teal, ink and white, plus one orange that only ever means something needs you. Light and dark.",
     "detail": "docs/DETAIL.md"
   }
 }

@@ -70,6 +70,24 @@ test('ensurePlugin 建条目，addVersion 登记第一条', () => {
   assert.equal(index.plugins[0].versions[0].version, '1.0.0')
 })
 
+test('ensurePlugin 再次登记时换掉文案和图标，版本记录不动', () => {
+  const index = baseIndex()
+  const versions = structuredClone(index.plugins[0].versions)
+  ensurePlugin(index, {
+    name: 'bywood-dsh-theme',
+    title: { en: 'New title', zh: '新标题' },
+    description: { en: 'New description', zh: '新描述' },
+    icon,
+    repository: 'https://github.com/TangVarie/dsh-bywood',
+    author: 'BYWOOD',
+  })
+  assert.equal(index.plugins.length, 1)
+  assert.deepEqual(index.plugins[0].title, { en: 'New title', zh: '新标题' })
+  assert.deepEqual(index.plugins[0].description, { en: 'New description', zh: '新描述' })
+  assert.deepEqual(index.plugins[0].versions, versions)
+  assert.equal(validateIndex(index).format, 1)
+})
+
 test('同一版本不能登记两次，版本号必须更新', () => {
   const index = baseIndex()
   assert.throws(() => addVersion(index, {

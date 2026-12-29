@@ -1,7 +1,7 @@
 {
   "name": "bywood-dsh-theme",
-  "version": "2.0.4",
-  "description": "芭梧 BYWOOD 视觉系统：按 Gemini / Antigravity 设计语言重绘 DeepSeek Harness 界面，保留芭梧标志与重点色",
+  "version": "3.0.0",
+  "description": "芭梧 BYWOOD 主题：把 DeepSeek Harness 的界面换成芭梧线上设计系统的样子，亮色、深色各一套",
   "type": "module",
   "repository": {
     "type": "git",
@@ -21,15 +21,18 @@
     "client.js",
     "cordis.patch.yml",
     "icon.svg",
+    "src/assets/fonts/OFL.txt",
     "locale",
     "shell",
     "docs/DETAIL.md",
     "docs/DETAIL.zh.md",
+    "docs/preview-light.png",
+    "docs/preview-dark.png",
     "README.md"
   ],
   "license": "UNLICENSED",
   "engines": {
-    "dsh": ">=0.2.1-rc.1 <0.3.0"
+    "dsh": ">=0.4.0-rc.1 <0.5.0"
   },
   "dsh": {
     "bundle": {
@@ -42,6 +45,7 @@
   },
   "scripts": {
     "build": "node scripts/build.mjs",
+    "check": "node scripts/check-style.mjs",
     "test": "node test/index.test.mjs && node test/shell-patch.test.mjs"
   }
 }
