@@ -8,6 +8,8 @@
 
 这个仓库既是插件，也是装它用的插件索引。
 
+它是扶摇ROC 系统六个仓库里最小的一个，**只管桌面端长什么样**，不碰稿子和数据，也没有要部署的服务。写手写稿用的「写作台」是另一个插件，在 [autowriter](https://github.com/TangVarie/autowriter) 的 `clients/dsh-plugin/`；写作台给写手的那份插件索引里也带着这个主题。整个系统怎么转，看 truth-vault 的 [系统总览](https://github.com/TangVarie/truth-vault/blob/main/docs/system-overview.md)。
+
 ## 装
 
 1. 侧栏「插件」→「实验性」里的「自定义插件索引」，启用。
